@@ -128,7 +128,7 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
     { k: "teens", slug: "teens", n: "Teens", edad: "7 a 13 años · 1 h 25", txt: "Nuevo: turnos en la mañana de lunes a viernes.", img: "img/curso-teens.jpg", p: [190, 330, 470] },
     { k: "kids", slug: "kids", n: "Kids", edad: "4 a 6 años · 55 min", txt: "Desarrolla su psicomotricidad, coordinación y confianza jugando, siempre acompañado por un coach.", img: "img/tn-2.jpg", p: [190, 330], nuevo: 1, enero: 1 },
     { k: "flexi", slug: "flexipower", n: "FlexiPower", edad: "Desde 15 años · 55 min", txt: "Flexibilidad activa, splits y control corporal.", img: "img/curso-flexipower.jpg", p: [170, 290, 420], int: { dia: 5, slug: "flexipower-intensivo-4", txt: "Intensivo de sábado (1 h 25)", p: 250, pk: [240, 235] } },
-    { k: "acro", slug: "acrodance", n: "Acrodance", edad: "Desde 9 años · 1 h 25", txt: "Acrobacia y baile en una misma clase.", img: "img/g-rueda.jpg", p: [190, 330, 470], nuevo: 1, enero: 1 },
+    { k: "acro", slug: "acrodance", n: "Acrodance", edad: "Desde 7 años · 1 h 25", txt: "Acrobacia y baile en una misma clase. Cada turno es para una edad: tarde de 7 a 13, noche desde 14 y viernes mixto.", img: "img/g-rueda.jpg", p: [190, 330, 470], nuevo: 1, enero: 1 },
     { k: "base", slug: "base-atleta", n: "Base Atleta", edad: "Desde 9 años · 55 min", txt: "La base física de todo deportista: fuerza, explosividad y movilidad.", img: "img/adultos-3.jpg", p: [170, 290, 420], nuevo: 1, enero: 1 }
   ];
   var CLASE = { "Jóvenes y Adultos": "jya", "Teens": "teens", "Kids": "kids", "FlexiPower": "flexi", "Acrodance": "acro", "Base Atleta": "base" };
@@ -165,8 +165,9 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
       var html = ts.length ? ts.map(function (t) {
         var c = t[5] === "cgc" ? "cgc" : CLASE[t[3]];
         var nombre = t[3].replace(" · Verano con Cami", "").replace("Powerkicks", "Power Kicks").replace("Prep. Física Danza", "Prepa física");
+        var edadAcro = c === "acro" ? (t[0] === 4 ? " · Mixto" : mins(t[1]) < 18 * 60 ? " · 7 a 13 años" : " · Desde 14 años") : "";
         var intensivo = (c === "jya" && mins(t[2]) - mins(t[1]) >= 120) || (c === "flexi" && mins(t[2]) - mins(t[1]) >= 85);
-        return '<span class="v-t c-' + c + '"><b>' + esc(nombre) + (t[4] && t[5] !== "cgc" ? "<i>Nuevo</i>" : "") + "</b>" + hora(t[1]) + " – " + hora(t[2]) + (intensivo ? " · Intensivo" : "") + (t[5] === "cgc" ? " · CGC Method" : "") + "</span>";
+        return '<span class="v-t c-' + c + '"><b>' + esc(nombre) + (t[4] && t[5] !== "cgc" ? "<i>Nuevo</i>" : "") + "</b>" + hora(t[1]) + " – " + hora(t[2]) + (intensivo ? " · Intensivo" : "") + edadAcro + (t[5] === "cgc" ? " · CGC Method" : "") + "</span>";
       }).join("") : '<span class="v-vacio">Sin clases</span>';
       return '<div class="v-dia"><h4>' + d + "</h4><div>" + html + "</div></div>";
     }).join("");
