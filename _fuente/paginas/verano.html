@@ -61,7 +61,7 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
     <div class="v-sellos">
       <span class="v-sello o">📅 Desde el lunes 4 de enero</span>
       <span class="v-sello" id="v-sello-mat">Matrícula S/ 50 (solo la primera vez)</span>
-      <span class="v-sello">Packs de 2 y 3 meses</span>
+      <span class="v-sello" id="v-sello-packs">Packs de 2 y 3 meses</span>
     </div>
     <div class="hero-ctas">
       <a class="btn btn-orange" href="#v-horario">Ver horarios</a>
@@ -93,7 +93,7 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
     <div class="modo" role="group" aria-label="¿Ya entrenas en Acroflex?"><button type="button" data-vmodo="nuevo">Es mi primera vez</button><button type="button" data-vmodo="estudiante">Ya soy estudiante</button></div>
     <div class="v-aviso" id="v-aviso"></div>
     <div class="v-precios" id="v-tabla"></div>
-    <p class="nota">Los packs se pagan completos por adelantado, en un solo pago, y las clases se usan durante todo el pack, aunque empieces más tarde. No se suman con otros descuentos. Pago con tarjeta o con Yape/Plin al 923 043 284 (subes la captura y te confirmamos en el día).</p>
+    <p class="nota" id="v-nota-packs">Los packs se pagan completos por adelantado, en un solo pago, y las clases se usan durante todo el pack, aunque empieces más tarde. No se suman con otros descuentos. Pago con tarjeta o con Yape/Plin al 923 043 284 (subes la captura y te confirmamos en el día).</p>
   </div>
 </section>
 
@@ -125,6 +125,8 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
   var SIN_MAT = ahora <= LIMA("2027-01-31T23:59:59");
   // desde el 1 de febrero sus packs dicen solo "Pack 2 meses" y "Pack 3 meses"
   var EN_ENERO = ahora <= LIMA("2027-01-31T23:59:59");
+  // ningún pack pasa de marzo (Camila, 31-dic-2026): 3 meses hasta el 31 de enero, 2 meses hasta el 28 de febrero
+  var HAY3 = ahora <= LIMA("2027-01-31T23:59:59"), HAY2 = ahora <= LIMA("2027-02-28T23:59:59");
   var MAT = 50;
   var CGC_PRE = ahora <= LIMA("2026-12-10T23:59:59");
 
@@ -150,6 +152,8 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
   var COMPRAR = "https://acroflex-reservas.vercel.app/comprar/";
   var comprar = function (base, meses) { return '<a class="v-comprar" href="' + COMPRAR + (meses > 1 ? "pack-" + meses + "-" : "") + base + (modo === "nuevo" ? "?primera=1" : "") + '">Comprar →</a>'; };
 
+  if (!HAY3) document.getElementById("v-sello-packs").textContent = HAY2 ? "Pack de 2 meses" : "Mensualidades";
+  if (!HAY2) document.getElementById("v-nota-packs").hidden = true;
   document.getElementById("v-sello-mat").textContent = PROMO ? "🔥 Preventa especial en packs: hasta el domingo 3 de enero" : "Matrícula S/ 50 (solo la primera vez)";
 
   document.getElementById("v-cursos").innerHTML = CURSOS.map(function (c) {
@@ -203,19 +207,20 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
     document.querySelectorAll("[data-vmodo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.vmodo === modo)); });
     var c = CURSOS.filter(function (x) { return x.k === cursoP; })[0];
     var fila = function (titulo, sub, base, n, slug) {
-      return "<tr><td><strong>" + titulo + "</strong><small>" + sub + '</small></td><td data-l="1 mes">' + celda(c, base, n, 1, slug) + '</td><td data-l="' + (c.enero ? "Pack enero–febrero" : "Pack 2 meses") + '">' + celda(c, base, n, 2, slug) +
-        '</td><td data-l="' + (c.enero ? "Pack enero–marzo" : "Pack 3 meses") + '">' + celda(c, base, n, 3, slug) + "</td></tr>";
+      return "<tr><td><strong>" + titulo + "</strong><small>" + sub + '</small></td><td data-l="1 mes">' + celda(c, base, n, 1, slug) + "</td>" +
+        (HAY2 ? '<td data-l="' + (c.enero ? "Pack enero–febrero" : "Pack 2 meses") + '">' + celda(c, base, n, 2, slug) + "</td>" : "") +
+        (HAY3 ? '<td data-l="' + (c.enero ? "Pack enero–marzo" : "Pack 3 meses") + '">' + celda(c, base, n, 3, slug) + "</td>" : "") + "</tr>";
     };
     var filas = [4, 8, 12].map(function (n, i) { return fila(n + " clases", "al mes · " + n / 4 + " por semana", c.p[i], n, c.slug + "-" + n); }).join("");
     if (c.int) filas += fila(c.int.txt, "4 clases al mes", c.int.p, 4, c.int.slug);
-    document.getElementById("v-tabla").innerHTML = '<table class="v-tabla"><thead><tr><th>' + esc(c.n) + "</th><th>1 mes</th><th>Pack 2 meses" + (c.enero ? "<small>enero y febrero</small>" : "") + "</th><th>Pack 3 meses" + (c.enero ? "<small>enero a marzo</small>" : "") + "</th></tr></thead><tbody>" + filas + "</tbody></table>" +
+    document.getElementById("v-tabla").innerHTML = '<table class="v-tabla"><thead><tr><th>' + esc(c.n) + "</th><th>1 mes</th>" + (HAY2 ? "<th>Pack 2 meses" + (c.enero ? "<small>enero y febrero</small>" : "") + "</th>" : "") + (HAY3 ? "<th>Pack 3 meses" + (c.enero ? "<small>enero a marzo</small>" : "") + "</th>" : "") + "</tr></thead><tbody>" + filas + "</tbody></table>" +
       '<p style="margin:14px 0 0;font-size:.92rem;color:var(--muted)">Pagas con tarjeta o con Yape en la página de compra. ¿Dudas? <a target="_blank" rel="noopener" href="https://wa.me/51993813336?text=' + encodeURIComponent("Hola Acroflex 🤸 Quiero inscribirme en " + c.n + " de verano. ¿Me ayudas con el pack?") + '">Escríbenos por WhatsApp</a>.</p>';
     var aviso = [];
     if (c.enero) aviso.push("🆕 " + c.n + " es un curso nuevo: empieza en enero. El pack de 2 meses es enero y febrero, y el de 3 meses, de enero a marzo.");
     if (PROMO) aviso.push("🔥 <b>Preventa especial hasta el domingo 3 de enero, 11:59 p. m.</b> Desde el 4 de enero, los packs vuelven a precio regular.");
     if (modo === "nuevo") aviso.push(c.sinMat ? "🎉 En " + c.n + " tu matrícula es <b>S/ 0</b> hasta el domingo 31 de enero, también si pagas 1 mes." : PROMO ? "🎉 En los packs de 2 y 3 meses tu matrícula es <b>S/ 0</b>. Si pagas 1 mes, la matrícula es S/ 50 (solo la primera vez)." : "La matrícula es S/ 50 y se paga solo la primera vez.");
     else aviso.push("💙 Como ya eres estudiante, no pagas matrícula" + (PROMO ? " y tus packs tienen más descuento." : "."));
-    aviso.push("💰 Los packs son con <b>pago completo por adelantado</b>.");
+    if (HAY2) aviso.push("💰 Los packs son con <b>pago completo por adelantado</b>.");
     document.getElementById("v-aviso").innerHTML = aviso.join("<br>");
   }
 
