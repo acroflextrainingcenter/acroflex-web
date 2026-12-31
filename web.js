@@ -374,7 +374,7 @@ if (botonMenu) {
 
 // Precios en pausa (Camila, 31-dic-2026): se esconden precios y botones de compra mientras se revisan.
 // Para volver a mostrarlos: false aquí, y COMPRA_PAUSADA = false en acroflex-reservas (src/lib/compra-pausada.ts).
-const PRECIOS_PAUSADOS = true;
+const PRECIOS_PAUSADOS = false;
 if (PRECIOS_PAUSADOS) {
   const esconder = '[data-bloque="precio"],#v-chips-p,#v-precios .modo,#v-aviso,#v-tabla,#v-precios .nota,.v-curso em,.af-grupo .af-grid,#packs .packs';
   const css = document.createElement("style");
