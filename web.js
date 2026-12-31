@@ -371,3 +371,20 @@ if (botonMenu) {
     botonMenu.setAttribute("aria-expanded", String(abierto));
   });
 }
+
+// Precios en pausa (Camila, 31-dic-2026): se esconden precios y botones de compra mientras se revisan.
+// Para volver a mostrarlos: false aquí, y COMPRA_PAUSADA = false en acroflex-reservas (src/lib/compra-pausada.ts).
+const PRECIOS_PAUSADOS = true;
+if (PRECIOS_PAUSADOS) {
+  const esconder = '[data-bloque="precio"],#v-chips-p,#v-precios .modo,#v-aviso,#v-tabla,#v-precios .nota,.v-curso em,.af-grupo .af-grid,#packs .packs';
+  const css = document.createElement("style");
+  css.textContent = `${esconder}{display:none!important}.pausa{background:#fff4e8;border:1px solid #ffd8a8;border-radius:16px;padding:18px 20px;margin:14px 0;color:#10142f}.pausa b{display:block;font-size:1.1rem;margin-bottom:4px}.pausa .btn{margin-top:12px}`;
+  document.head.appendChild(css);
+  const aviso = `<div class="pausa"><b>Estamos actualizando nuestros precios</b>Por ahora las compras por la web están en pausa. Escríbenos y te ayudamos a inscribirte.<br><a class="btn btn-orange" target="_blank" rel="noopener" href="https://wa.me/51993813336?text=${encodeURIComponent("Hola Acroflex 🤸 Quiero información de precios para inscribirme")}">Escribir por WhatsApp</a></div>`;
+  const primerGrupo = document.querySelector(".af-grupo");
+  if (primerGrupo) {
+    primerGrupo.insertAdjacentHTML("beforebegin", aviso);
+    if (primerGrupo.previousElementSibling?.previousElementSibling?.classList.contains("modo")) primerGrupo.previousElementSibling.previousElementSibling.remove();
+  }
+  document.querySelectorAll('[data-bloque="precio"],#v-tabla,#packs .packs').forEach((el) => el.insertAdjacentHTML("beforebegin", aviso));
+}
