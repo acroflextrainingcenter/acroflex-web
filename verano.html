@@ -152,6 +152,8 @@
   var PROMO = ahora <= LIMA("2027-01-03T23:59:59");
   // Acrodance y Base Atleta: matrícula S/ 0 hasta el domingo 31 de enero (Camila, 31-dic-2026)
   var SIN_MAT = ahora <= LIMA("2027-01-31T23:59:59");
+  // desde el 1 de febrero sus packs dicen solo "Pack 2 meses" y "Pack 3 meses"
+  var EN_ENERO = ahora <= LIMA("2027-01-31T23:59:59");
   var MAT = 50;
   var CGC_PRE = ahora <= LIMA("2026-12-10T23:59:59");
 
@@ -159,8 +161,8 @@
     { k: "jya", slug: "acroflex", n: "Jóvenes y Adultos", edad: "Desde 14 años · 1 h 25", txt: "Acrobacias, flexibilidad y fuerza desde cero.", img: "img/curso-adultos.jpg", p: [190, 330, 470], int: { dia: 6, slug: "acroflex-intensivo-4", txt: "Intensivo de domingo (2 h)", p: 260 } },
     { k: "teens", slug: "teens", n: "Teens", edad: "7 a 13 años · 1 h 25", txt: "Nuevo: turnos en la mañana de lunes a viernes.", img: "img/curso-teens.jpg", p: [190, 330, 470] },
     { k: "flexi", slug: "flexipower", n: "FlexiPower", edad: "Desde 15 años · 55 min", txt: "Flexibilidad activa, splits y control corporal.", img: "img/curso-flexipower.jpg", p: [170, 290, 420], int: { dia: 5, slug: "flexipower-intensivo-4", txt: "Intensivo de sábado (1 h 25)", p: 250 } },
-    { k: "acro", slug: "acrodance", n: "Acrodance", edad: "Desde 7 años · 1 h 25", txt: "Acrobacia y baile en una misma clase. Cada turno es para una edad: tarde de 7 a 13, noche desde 14 y viernes mixto.", img: "img/g-rueda.jpg", p: [190, 330, 470], nuevo: 1, enero: 1, sinMat: SIN_MAT },
-    { k: "base", slug: "base-atleta", n: "Base Atleta", edad: "Desde 7 años · 55 min", txt: "La base física de todo deportista: fuerza, explosividad y movilidad. Cada turno es para una edad: lunes y miércoles 4:00 pm, Teens (7 a 13); martes y jueves 8:00 am y domingo 8:30 am, jóvenes y adultos (desde 14).", img: "img/adultos-3.jpg", p: [170, 290, 420], nuevo: 1, enero: 1, sinMat: SIN_MAT }
+    { k: "acro", slug: "acrodance", n: "Acrodance", edad: "Desde 7 años · 1 h 25", txt: "Acrobacia y baile en una misma clase. Cada turno es para una edad: tarde de 7 a 13, noche desde 14 y viernes mixto.", img: "img/g-rueda.jpg", p: [190, 330, 470], nuevo: 1, enero: EN_ENERO, sinMat: SIN_MAT },
+    { k: "base", slug: "base-atleta", n: "Base Atleta", edad: "Desde 7 años · 55 min", txt: "La base física de todo deportista: fuerza, explosividad y movilidad. Cada turno es para una edad: lunes y miércoles 4:00 pm, Teens (7 a 13); martes y jueves 8:00 am y domingo 8:30 am, jóvenes y adultos (desde 14).", img: "img/adultos-3.jpg", p: [170, 290, 420], nuevo: 1, enero: EN_ENERO, sinMat: SIN_MAT }
   ];
   var CLASE = { "Jóvenes y Adultos": "jya", "Teens": "teens", "FlexiPower": "flexi", "Acrodance": "acro", "Base Atleta": "base" };
   var CGC = [
