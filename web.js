@@ -372,6 +372,11 @@ if (botonMenu) {
   });
 }
 
+// avisos con fecha de fin: solo se ven hasta data-hasta (sin esto quedan ocultos)
+document.querySelectorAll("[data-hasta]").forEach((el) => {
+  el.hidden = Date.now() > Date.parse(el.dataset.hasta);
+});
+
 // Precios en pausa (Camila, 31-dic-2026): se esconden precios y botones de compra mientras se revisan.
 // Para volver a mostrarlos: false aquí, y COMPRA_PAUSADA = false en acroflex-reservas (src/lib/compra-pausada.ts).
 const PRECIOS_PAUSADOS = false;

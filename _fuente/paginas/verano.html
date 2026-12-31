@@ -146,7 +146,7 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
   var COMPRAR = "https://acroflex-reservas.vercel.app/comprar/";
   var comprar = function (base, meses) { return '<a class="v-comprar" href="' + COMPRAR + (meses > 1 ? "pack-" + meses + "-" : "") + base + (modo === "nuevo" ? "?primera=1" : "") + '">Comprar →</a>'; };
 
-  document.getElementById("v-sello-mat").textContent = PROMO ? "🔥 Último descuento en packs: hasta el domingo 3 de enero" : "Matrícula S/ 50 (solo la primera vez)";
+  document.getElementById("v-sello-mat").textContent = PROMO ? "🔥 Preventa especial en packs: hasta el domingo 3 de enero" : "Matrícula S/ 50 (solo la primera vez)";
 
   document.getElementById("v-cursos").innerHTML = CURSOS.map(function (c) {
     return '<button type="button" class="v-curso" data-ir="' + c.k + '"><img src="' + c.img + '" alt="' + esc(c.n) + '" loading="lazy" width="640" height="480" /><div>' +
@@ -208,7 +208,7 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
       '<p style="margin:14px 0 0;font-size:.92rem;color:var(--muted)">Pagas con tarjeta o con Yape en la página de compra. ¿Dudas? <a target="_blank" rel="noopener" href="https://wa.me/51993813336?text=' + encodeURIComponent("Hola Acroflex 🤸 Quiero inscribirme en " + c.n + " de verano. ¿Me ayudas con el pack?") + '">Escríbenos por WhatsApp</a>.</p>';
     var aviso = [];
     if (c.enero) aviso.push("🆕 " + c.n + " es un curso nuevo: empieza en enero. El pack de 2 meses es enero y febrero, y el de 3 meses, de enero a marzo.");
-    if (PROMO) aviso.push("🔥 <b>Último descuento hasta el domingo 3 de enero, 11:59 p. m.</b> Desde el 4 de enero, los packs vuelven a precio regular.");
+    if (PROMO) aviso.push("🔥 <b>Preventa especial hasta el domingo 3 de enero, 11:59 p. m.</b> Desde el 4 de enero, los packs vuelven a precio regular.");
     if (modo === "nuevo") aviso.push(c.sinMat ? "🎉 En " + c.n + " tu matrícula es <b>S/ 0</b>, también si pagas 1 mes." : PROMO ? "🎉 En los packs de 2 y 3 meses tu matrícula es <b>S/ 0</b>. Si pagas 1 mes, la matrícula es S/ 50 (solo la primera vez)." : "La matrícula es S/ 50 y se paga solo la primera vez.");
     else aviso.push("💙 Como ya eres estudiante, no pagas matrícula" + (PROMO ? " y tus packs tienen más descuento." : "."));
     aviso.push("💰 Los packs son con <b>pago completo por adelantado</b>.");
