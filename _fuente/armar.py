@@ -42,9 +42,9 @@ MENU = [
     ("contacto", "contacto.html", "Contacto"),
 ]
 CURSOS = [
-    ("curso-jovenes-adultos.html", "Jóvenes y Adultos", "Desde 14 años"),
+    ("curso-jovenes-adultos.html", "Acroflex Jóvenes y Adultos", "Desde 14 años"),
     ("curso-flexipower.html", "FlexiPower", "Desde 15 años"),
-    ("curso-teens.html", "Teens", "De 7 a 13 años"),
+    ("curso-teens.html", "Acroflex Teens", "De 7 a 13 años"),
     ("verano.html#acro", "Acrodance · nuevo", "Niños, jóvenes y adultos"),
     ("verano.html#base", "Base Atleta · nuevo", "Niños, jóvenes y adultos"),
     ("clases-1a1.html", "Clases 1:1", "Personalizadas"),

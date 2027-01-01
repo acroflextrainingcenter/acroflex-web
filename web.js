@@ -3,7 +3,7 @@
 
 const COMPRAR = "https://acroflex-reservas.vercel.app/comprar/";
 const DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
-const NOMBRES = { adultos: "Jóvenes y Adultos", flexipower: "FlexiPower", teens: "Teens", acrodance: "Acrodance", base: "Base Atleta" };
+const NOMBRES = { adultos: "Acroflex Jóvenes y Adultos", flexipower: "FlexiPower", teens: "Acroflex Teens", acrodance: "Acrodance", base: "Base Atleta" };
 
 // Horarios vigentes desde el 4 de enero de 2027 (los mismos de _fuente/verano-turnos.json y del panel). Cada turno: [día 0=lunes, "inicio", "fin", intensivo?]
 const HORARIOS = {

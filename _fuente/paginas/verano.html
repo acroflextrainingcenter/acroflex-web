@@ -132,8 +132,8 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
   var CGC_PRE = ahora <= LIMA("2026-12-10T23:59:59");
 
   var CURSOS = [
-    { k: "jya", slug: "acroflex", n: "Jóvenes y Adultos", edad: "Desde 14 años · 1 h 25", txt: "Acrobacias, flexibilidad y fuerza desde cero.", img: "img/curso-adultos.jpg", p: [190, 330, 470], int: { dia: 6, slug: "acroflex-intensivo-4", txt: "Intensivo de domingo (2 h)", p: 260 } },
-    { k: "teens", slug: "teens", n: "Teens", edad: "7 a 13 años · 1 h 25", txt: "Nuevo: turnos en la mañana de lunes a viernes.", img: "img/curso-teens.jpg", p: [190, 330, 470] },
+    { k: "jya", slug: "acroflex", n: "Acroflex Jóvenes y Adultos", edad: "Desde 14 años · 1 h 25", txt: "Acrobacias, flexibilidad y fuerza desde cero.", img: "img/curso-adultos.jpg", p: [190, 330, 470], int: { dia: 6, slug: "acroflex-intensivo-4", txt: "Intensivo de domingo (2 h)", p: 260 } },
+    { k: "teens", slug: "teens", n: "Acroflex Teens", edad: "7 a 13 años · 1 h 25", txt: "Nuevo: turnos en la mañana de lunes a viernes.", img: "img/curso-teens.jpg", p: [190, 330, 470] },
     { k: "flexi", slug: "flexipower", n: "FlexiPower", edad: "Desde 15 años · 55 min", txt: "Flexibilidad activa, splits y control corporal.", img: "img/curso-flexipower.jpg", p: [170, 290, 420], int: { dia: 5, slug: "flexipower-intensivo-4", txt: "Intensivo de sábado (1 h 25)", p: 250 } },
     { k: "acro", slug: "acrodance", n: "Acrodance", edad: "Niños, jóvenes y adultos · 1 h 25", txt: "Acrobacia y baile en una misma clase. Hay turnos de 7 a 13 años, turnos para jóvenes y adultos, y uno mixto.", img: "img/curso-acrodance.jpg", p: [190, 330, 470], nuevo: 1, enero: EN_ENERO, sinMat: SIN_MAT },
     { k: "base", slug: "base-atleta", n: "Base Atleta", edad: "Niños, jóvenes y adultos · 55 min", txt: "La base física de todo deportista: fuerza, explosividad y movilidad. Hay turnos de 7 a 13 años y turnos para jóvenes y adultos.", img: "img/curso-base-atleta.jpg", p: [170, 290, 420], nuevo: 1, enero: EN_ENERO, sinMat: SIN_MAT }
@@ -174,6 +174,7 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
       var html = ts.length ? ts.map(function (t) {
         var c = t[5] === "cgc" ? "cgc" : CLASE[t[3]];
         var nombre = t[3].replace(" · Verano con Cami", "").replace("Powerkicks", "Power Kicks").replace("Prep. Física Danza", "Prepa física");
+        if (c === "jya" || c === "teens") nombre = "Acroflex " + nombre;
         var edadAcro = c === "acro" ? (t[0] === 4 ? " · Mixto" : mins(t[1]) < 18 * 60 ? " · 7 a 13 años" : " · Desde 14 años") : "";
         var baseTeens = c === "base" && mins(t[1]) === 16 * 60;
         if (c === "base") edadAcro = " · Jóvenes y adultos (desde 14 años)";
