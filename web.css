@@ -541,7 +541,7 @@ button.hora.int:hover{background:#ffe6cf;box-shadow:0 0 0 2px var(--orange)}
 .tienda-eti{align-self:flex-start;font-size:.75rem;font-weight:800;background:#fff1e6;color:#b44a00;border-radius:999px;padding:3px 10px}
 .tienda-eti.agotado{background:#eceef5;color:#4a5170}
 .tienda-talla{font:600 .92rem inherit;padding:9px 10px;border-radius:10px;border:1.5px solid #d6daea;background:#fff;color:var(--ink)}
-.tienda-pedir{text-align:center;justify-content:center}
+.tienda-pedir{text-align:center;justify-content:center}.tienda-duda{text-align:center;font-size:.85rem;font-weight:600;color:#4a5170;text-decoration:underline}.tienda-talla.falta{border-color:#d33a2c;box-shadow:0 0 0 3px rgba(211,58,44,.18)}
 .tienda-pedir.off{background:var(--wash);color:var(--ink)}
 .tienda-cargando{grid-column:1/-1;color:#4a5170}
 .tienda-nota{margin-top:22px;color:#4a5170;font-size:.95rem}

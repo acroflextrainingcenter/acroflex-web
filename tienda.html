@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="sitio.css?v=7c85be7e" />
-<link rel="stylesheet" href="web.css?v=ba950999" />
+<link rel="stylesheet" href="web.css?v=c4d7bcbf" />
 <!-- Microsoft Clarity (proyecto "Acroflex"): mapas de calor y grabaciones de visitas; solo en el dominio real -->
 <script>if(/acroflextrainingcenter\.com$/.test(location.hostname))(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z87hg6o7b9");</script>
 </head>
@@ -33,7 +33,7 @@
     <div>
       <p class="migas"><a href="index.html">Inicio</a> / Tienda</p>
       <h1 class="h-display">Tienda</h1>
-      <p class="lead">Implementos y ropa Acroflex para entrenar con más seguridad, técnica y control. Pídelos por WhatsApp y recógelos en recepción.</p>
+      <p class="lead">Implementos y ropa Acroflex para entrenar con más seguridad, técnica y control. Cómpralos aquí y recógelos en recepción.</p>
     </div>
   </div>
 </section>
@@ -42,8 +42,8 @@
   <div class="wrap">
     <div class="tienda-pasos">
       <div><b>1</b><span>Elige tu producto (y tu talla)</span></div>
-      <div><b>2</b><span>Pídelo por WhatsApp</span></div>
-      <div><b>3</b><span>Paga con Yape o Plin al <strong>923 043 284</strong> (por el momento sale a nombre de Milagritos Robles) y recógelo en recepción</span></div>
+      <div><b>2</b><span>Toca «Comprar» y paga con tarjeta, Yape o Plin</span></div>
+      <div><b>3</b><span>Recógelo en recepción, en Jesús María</span></div>
     </div>
     <div class="tienda-grid" id="tienda" aria-live="polite">
       <p class="tienda-cargando">Cargando productos…</p>
@@ -57,20 +57,22 @@
 (function () {
   var API = "https://acroflex-reservas.vercel.app/api/public/tienda";
   var WA = "https://wa.me/51993813336?text=";
+  var COMPRA = "https://acroflex-reservas.vercel.app/comprar/producto-";
   var caja = document.getElementById("tienda");
   var soles = function (c) { var n = c / 100; return "S/ " + (n % 1 === 0 ? n : n.toFixed(2)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var pedir = function (texto) { return WA + encodeURIComponent("Hola Acroflex 🤸 Quiero comprar: " + texto + ". ¿Está disponible?"); };
+  var preguntar = function (texto) { return WA + encodeURIComponent("Hola Acroflex 🤸 Tengo una duda sobre este producto de la tienda: " + texto); };
 
   function tarjeta(p, i) {
     var tallas = p.sizes.filter(function (z) { return z.available; });
     var estado = !p.available ? '<span class="tienda-eti agotado">Agotado</span>' : p.few ? '<span class="tienda-eti">Últimas unidades</span>' : "";
     var sel = tallas.length
       ? '<select class="tienda-talla" data-i="' + i + '" aria-label="Talla de ' + esc(p.name) + '"><option value="">Elige tu talla</option>' +
-        tallas.map(function (z) { return '<option value="' + esc(z.talla) + '">Talla ' + esc(z.talla) + "</option>"; }).join("") + "</select>"
+        tallas.map(function (z) { return '<option value="' + esc(z.slug) + '" data-talla="' + esc(z.talla) + '">Talla ' + esc(z.talla) + "</option>"; }).join("") + "</select>"
       : "";
     var boton = p.available
-      ? '<a class="btn btn-orange tienda-pedir" data-i="' + i + '" href="' + pedir(p.name) + '" target="_blank" rel="noopener">Pedir por WhatsApp</a>'
+      ? '<a class="btn btn-orange tienda-pedir" data-i="' + i + '" href="' + (tallas.length ? "#" : COMPRA + esc(p.slug)) + '">Comprar</a>' +
+        '<a class="tienda-duda" data-i="' + i + '" href="' + preguntar(p.name) + '" target="_blank" rel="noopener">¿Dudas? Escríbenos por WhatsApp</a>'
       : '<a class="btn tienda-pedir off" href="' + WA + encodeURIComponent("Hola Acroflex 🤸 ¿Cuándo vuelve a haber " + p.name + "?") + '" target="_blank" rel="noopener">Avísame cuando llegue</a>';
     return '<article class="tienda-card' + (p.available ? "" : " sin") + '">' +
       (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" width="600" height="600" />' : "") +
@@ -85,10 +87,21 @@
       if (!items.length) throw new Error("vacío");
       items.sort(function (a, b) { return (b.available ? 1 : 0) - (a.available ? 1 : 0); });
       caja.innerHTML = items.map(tarjeta).join("");
+      var q = function (c, i) { return caja.querySelector("." + c + '[data-i="' + i + '"]'); };
       caja.querySelectorAll(".tienda-talla").forEach(function (s) {
+        var i = s.dataset.i, comprar = q("tienda-pedir", i);
         s.addEventListener("change", function () {
-          var p = items[s.dataset.i], a = caja.querySelector('.tienda-pedir[data-i="' + s.dataset.i + '"]');
-          a.href = pedir(p.name + (s.value ? " talla " + s.value : ""));
+          var o = s.options[s.selectedIndex];
+          s.classList.remove("falta");
+          comprar.href = s.value ? COMPRA + s.value : "#";
+          q("tienda-duda", i).href = preguntar(items[i].name + (s.value ? " talla " + o.dataset.talla : ""));
+        });
+        // sin talla no se puede pagar: se le pide que la elija
+        comprar.addEventListener("click", function (e) {
+          if (s.value) return;
+          e.preventDefault();
+          s.classList.add("falta");
+          s.focus();
         });
       });
     })
