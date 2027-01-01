@@ -45,21 +45,21 @@ const HORARIOS = {
   acrodance: {
     info: "<span><b>Acrodance</b> · niños, jóvenes y adultos</span><span>Clases de <b>1 h 25 min</b></span>",
     turnos: [
-      [0, "9:00 pm", "10:25 pm", false, "Desde 14 años"],
-      [1, "3:00 pm", "4:25 pm", false, "7 a 13 años"],
-      [2, "9:00 pm", "10:25 pm", false, "Desde 14 años"],
-      [3, "3:00 pm", "4:25 pm", false, "7 a 13 años"],
-      [4, "6:30 pm", "7:55 pm", false, "Mixto: desde 7 años"],
+      [0, "9:00 pm", "10:25 pm", false, "Jóvenes y adultos (14+)"],
+      [1, "3:00 pm", "4:25 pm", false, "Niños (7 a 13 años)"],
+      [2, "9:00 pm", "10:25 pm", false, "Jóvenes y adultos (14+)"],
+      [3, "3:00 pm", "4:25 pm", false, "Niños (7 a 13 años)"],
+      [4, "6:30 pm", "7:55 pm", false, "Mixto: niños, jóvenes y adultos"],
     ],
   },
   base: {
     info: "<span><b>Base Atleta</b> · niños, jóvenes y adultos</span><span>Clases de <b>55 min</b></span>",
     turnos: [
-      [0, "4:00 pm", "4:55 pm", false, "7 a 13 años"],
-      [1, "8:00 am", "8:55 am", false, "Desde 14 años"],
-      [2, "4:00 pm", "4:55 pm", false, "7 a 13 años"],
-      [3, "8:00 am", "8:55 am", false, "Desde 14 años"],
-      [6, "8:30 am", "9:25 am", false, "Desde 14 años"],
+      [0, "4:00 pm", "4:55 pm", false, "Niños (7 a 13 años)"],
+      [1, "8:00 am", "8:55 am", false, "Jóvenes y adultos (14+)"],
+      [2, "4:00 pm", "4:55 pm", false, "Niños (7 a 13 años)"],
+      [3, "8:00 am", "8:55 am", false, "Jóvenes y adultos (14+)"],
+      [6, "8:30 am", "9:25 am", false, "Jóvenes y adultos (14+)"],
     ],
   },
 };
