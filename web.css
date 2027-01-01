@@ -628,3 +628,10 @@ main{overflow-x:clip}
 
 /* celular: las pestañas de cursos, en dos columnas */
 @media(max-width:560px){.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{min-height:46px}.tab:first-child{grid-column:1/-1}}
+
+/* solo salen los días con clase: las columnas se reparten el ancho */
+@media(min-width:961px){.semana{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
+
+/* al tocar un curso se ve solo ese curso; con este botón se vuelve a todos */
+.v-otros{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;justify-self:start}
+@media(max-width:700px){.v-chips:has(.v-otros){display:block}}

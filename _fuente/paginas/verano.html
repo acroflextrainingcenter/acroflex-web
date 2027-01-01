@@ -79,7 +79,7 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
 
 <section class="sec" id="v-horario" style="background:var(--wash)">
   <div class="wrap">
-    <div class="sec-head"><span class="kicker">Desde el 4 de enero</span><h2 class="h-display">Horario de verano</h2></div>
+    <div class="sec-head"><span class="kicker">Desde el 4 de enero</span><h2 class="h-display" id="v-titulo-h">Horario de verano</h2></div>
     <p class="meses" data-hasta="2027-02-28T23:59:59-05:00"><b>📅 Horarios de enero y febrero</b><span>Desde marzo pueden cambiar.</span></p>
     <div class="v-chips" id="v-chips-h"></div>
     <div class="v-semana" id="v-semana"></div>
@@ -89,7 +89,7 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
 
 <section class="sec" id="v-precios">
   <div class="wrap">
-    <div class="sec-head"><span class="kicker">Mensualidades y packs</span><h2 class="h-display">Precios de verano</h2></div>
+    <div class="sec-head"><span class="kicker">Mensualidades y packs</span><h2 class="h-display" id="v-titulo-p">Precios de verano</h2></div>
     <div class="v-chips" id="v-chips-p"></div>
     <div class="modo" role="group" aria-label="¿Ya entrenas en Acroflex?"><button type="button" data-vmodo="nuevo">Es mi primera vez</button><button type="button" data-vmodo="estudiante">Ya soy estudiante</button></div>
     <div class="v-aviso" id="v-aviso"></div>
@@ -149,7 +149,7 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
   var mins = function (h) { var p = h.split(":"); return +p[0] * 60 + +p[1]; };
   var soles = function (n) { return "S/ " + n; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var modo = "nuevo", cursoH = "todos", cursoP = "jya";
+  var modo = "nuevo", cursoH = "todos", cursoP = "jya", elegido = false; // elegido: llegó tocando un curso, y solo se ve ese curso
   var COMPRAR = "https://acroflex-reservas.vercel.app/comprar/";
   var comprar = function (base, meses) { return '<a class="v-comprar" href="' + COMPRAR + (meses > 1 ? "pack-" + meses + "-" : "") + base + (modo === "nuevo" ? "?primera=1" : "") + '">Comprar →</a>'; };
 
@@ -163,6 +163,9 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
   }).join("");
 
   function chips(id, sel, conTodos) {
+    var suyo = elegido && CURSOS.filter(function (c) { return c.k === sel; })[0];
+    document.getElementById(conTodos ? "v-titulo-h" : "v-titulo-p").textContent = (conTodos ? "Horario de " : "Precios de ") + (suyo ? suyo.n : "verano");
+    if (suyo) { document.getElementById(id).innerHTML = '<button type="button" class="v-otros" data-otros>← Ver todos los cursos</button>'; return; }
     var lista = (conTodos ? [{ k: "todos", n: "Todos" }] : []).concat(CURSOS);
     document.getElementById(id).innerHTML = lista.map(function (c) { return '<button type="button" class="v-chip" data-k="' + c.k + '" aria-pressed="' + (c.k === sel) + '">' + esc(c.n) + "</button>"; }).join("");
   }
@@ -171,7 +174,8 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
     chips("v-chips-h", cursoH, true);
     document.getElementById("v-semana").innerHTML = DIAS.map(function (d, i) {
       var ts = TURNOS.filter(function (t) { return t[0] === i && (cursoH === "todos" || CLASE[t[3]] === cursoH); });
-      var html = ts.length ? ts.map(function (t) {
+      if (!ts.length) return ""; // solo los días con clase
+      var html = ts.map(function (t) {
         var c = t[5] === "cgc" ? "cgc" : CLASE[t[3]];
         var nombre = t[3].replace(" · Verano con Cami", "").replace("Powerkicks", "Power Kicks").replace("Prep. Física Danza", "Prepa física");
         if (c === "jya" || c === "teens") nombre = "Acroflex " + nombre;
@@ -181,7 +185,7 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
         if (baseTeens) { nombre = "Base Atleta Teens"; edadAcro = " · 7 a 13 años"; }
         var intensivo = (c === "jya" && mins(t[2]) - mins(t[1]) >= 120) || (c === "flexi" && mins(t[2]) - mins(t[1]) >= 85);
         return '<span class="v-t c-' + c + '"><b>' + esc(nombre) + (t[4] && t[5] !== "cgc" ? "<i>Nuevo</i>" : "") + "</b>" + hora(t[1]) + " – " + hora(t[2]) + (intensivo ? " · Intensivo" : "") + edadAcro + (t[5] === "cgc" ? " · CGC Method" : "") + "</span>";
-      }).join("") : '<span class="v-vacio">Sin clases</span>';
+      }).join("");
       return '<div class="v-dia"><h4>' + d + "</h4><div>" + html + "</div></div>";
     }).join("");
   }
@@ -234,18 +238,26 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
 
   document.addEventListener("click", function (e) {
     var ch = e.target.closest(".v-chip");
-    if (ch && ch.parentElement.id === "v-chips-h") { cursoH = ch.dataset.k; pintarHorario(); }
-    if (ch && ch.parentElement.id === "v-chips-p") { cursoP = ch.dataset.k; pintarPrecios(); }
+    var zonaCh = ch && ch.parentElement.id; // antes de volver a pintar, que quita el botón tocado
+    if (zonaCh === "v-chips-h") { cursoH = ch.dataset.k; pintarHorario(); }
+    if (zonaCh === "v-chips-p") { cursoP = ch.dataset.k; pintarPrecios(); }
     var m = e.target.closest("[data-vmodo]");
     if (m) { modo = m.dataset.vmodo; pintarPrecios(); }
+    var otros = e.target.closest("[data-otros]");
+    if (otros) {
+      var zona = otros.closest("section");
+      elegido = false; cursoH = "todos"; pintarHorario(); pintarPrecios();
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (err) {}
+      zona.scrollIntoView({ behavior: "instant" });
+    }
     var cur = e.target.closest("[data-ir]");
-    if (cur) { cursoH = cursoP = cur.dataset.ir; pintarHorario(); pintarPrecios(); document.getElementById("v-horario").scrollIntoView({ behavior: "smooth" }); }
+    if (cur) { elegido = true; cursoH = cursoP = cur.dataset.ir; pintarHorario(); pintarPrecios(); document.getElementById("v-horario").scrollIntoView({ behavior: "smooth" }); }
   });
   // verano.html#acro abre la página con ese curso ya elegido
   function desdeEnlace() {
     var k = location.hash.slice(1);
     if (!CURSOS.some(function (c) { return c.k === k; })) return false;
-    cursoH = cursoP = k;
+    elegido = true; cursoH = cursoP = k;
     return true;
   }
   var directo = desdeEnlace();

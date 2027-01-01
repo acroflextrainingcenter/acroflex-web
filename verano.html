@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="sitio.css?v=7c85be7e" />
-<link rel="stylesheet" href="web.css?v=4559c186" />
+<link rel="stylesheet" href="web.css?v=71b0b9ef" />
 <!-- Microsoft Clarity (proyecto "Acroflex"): mapas de calor y grabaciones de visitas; solo en el dominio real -->
 <script>if(/acroflextrainingcenter\.com$/.test(location.hostname))(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z87hg6o7b9");</script>
 </head>
@@ -108,7 +108,7 @@
 
 <section class="sec" id="v-horario" style="background:var(--wash)">
   <div class="wrap">
-    <div class="sec-head"><span class="kicker">Desde el 4 de enero</span><h2 class="h-display">Horario de verano</h2></div>
+    <div class="sec-head"><span class="kicker">Desde el 4 de enero</span><h2 class="h-display" id="v-titulo-h">Horario de verano</h2></div>
     <p class="meses" data-hasta="2027-02-28T23:59:59-05:00"><b>📅 Horarios de enero y febrero</b><span>Desde marzo pueden cambiar.</span></p>
     <div class="v-chips" id="v-chips-h"></div>
     <div class="v-semana" id="v-semana"></div>
@@ -118,7 +118,7 @@
 
 <section class="sec" id="v-precios">
   <div class="wrap">
-    <div class="sec-head"><span class="kicker">Mensualidades y packs</span><h2 class="h-display">Precios de verano</h2></div>
+    <div class="sec-head"><span class="kicker">Mensualidades y packs</span><h2 class="h-display" id="v-titulo-p">Precios de verano</h2></div>
     <div class="v-chips" id="v-chips-p"></div>
     <div class="modo" role="group" aria-label="¿Ya entrenas en Acroflex?"><button type="button" data-vmodo="nuevo">Es mi primera vez</button><button type="button" data-vmodo="estudiante">Ya soy estudiante</button></div>
     <div class="v-aviso" id="v-aviso"></div>
@@ -178,7 +178,7 @@
   var mins = function (h) { var p = h.split(":"); return +p[0] * 60 + +p[1]; };
   var soles = function (n) { return "S/ " + n; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var modo = "nuevo", cursoH = "todos", cursoP = "jya";
+  var modo = "nuevo", cursoH = "todos", cursoP = "jya", elegido = false; // elegido: llegó tocando un curso, y solo se ve ese curso
   var COMPRAR = "https://acroflex-reservas.vercel.app/comprar/";
   var comprar = function (base, meses) { return '<a class="v-comprar" href="' + COMPRAR + (meses > 1 ? "pack-" + meses + "-" : "") + base + (modo === "nuevo" ? "?primera=1" : "") + '">Comprar →</a>'; };
 
@@ -192,6 +192,9 @@
   }).join("");
 
   function chips(id, sel, conTodos) {
+    var suyo = elegido && CURSOS.filter(function (c) { return c.k === sel; })[0];
+    document.getElementById(conTodos ? "v-titulo-h" : "v-titulo-p").textContent = (conTodos ? "Horario de " : "Precios de ") + (suyo ? suyo.n : "verano");
+    if (suyo) { document.getElementById(id).innerHTML = '<button type="button" class="v-otros" data-otros>← Ver todos los cursos</button>'; return; }
     var lista = (conTodos ? [{ k: "todos", n: "Todos" }] : []).concat(CURSOS);
     document.getElementById(id).innerHTML = lista.map(function (c) { return '<button type="button" class="v-chip" data-k="' + c.k + '" aria-pressed="' + (c.k === sel) + '">' + esc(c.n) + "</button>"; }).join("");
   }
@@ -200,7 +203,8 @@
     chips("v-chips-h", cursoH, true);
     document.getElementById("v-semana").innerHTML = DIAS.map(function (d, i) {
       var ts = TURNOS.filter(function (t) { return t[0] === i && (cursoH === "todos" || CLASE[t[3]] === cursoH); });
-      var html = ts.length ? ts.map(function (t) {
+      if (!ts.length) return ""; // solo los días con clase
+      var html = ts.map(function (t) {
         var c = t[5] === "cgc" ? "cgc" : CLASE[t[3]];
         var nombre = t[3].replace(" · Verano con Cami", "").replace("Powerkicks", "Power Kicks").replace("Prep. Física Danza", "Prepa física");
         if (c === "jya" || c === "teens") nombre = "Acroflex " + nombre;
@@ -210,7 +214,7 @@
         if (baseTeens) { nombre = "Base Atleta Teens"; edadAcro = " · 7 a 13 años"; }
         var intensivo = (c === "jya" && mins(t[2]) - mins(t[1]) >= 120) || (c === "flexi" && mins(t[2]) - mins(t[1]) >= 85);
         return '<span class="v-t c-' + c + '"><b>' + esc(nombre) + (t[4] && t[5] !== "cgc" ? "<i>Nuevo</i>" : "") + "</b>" + hora(t[1]) + " – " + hora(t[2]) + (intensivo ? " · Intensivo" : "") + edadAcro + (t[5] === "cgc" ? " · CGC Method" : "") + "</span>";
-      }).join("") : '<span class="v-vacio">Sin clases</span>';
+      }).join("");
       return '<div class="v-dia"><h4>' + d + "</h4><div>" + html + "</div></div>";
     }).join("");
   }
@@ -263,18 +267,26 @@
 
   document.addEventListener("click", function (e) {
     var ch = e.target.closest(".v-chip");
-    if (ch && ch.parentElement.id === "v-chips-h") { cursoH = ch.dataset.k; pintarHorario(); }
-    if (ch && ch.parentElement.id === "v-chips-p") { cursoP = ch.dataset.k; pintarPrecios(); }
+    var zonaCh = ch && ch.parentElement.id; // antes de volver a pintar, que quita el botón tocado
+    if (zonaCh === "v-chips-h") { cursoH = ch.dataset.k; pintarHorario(); }
+    if (zonaCh === "v-chips-p") { cursoP = ch.dataset.k; pintarPrecios(); }
     var m = e.target.closest("[data-vmodo]");
     if (m) { modo = m.dataset.vmodo; pintarPrecios(); }
+    var otros = e.target.closest("[data-otros]");
+    if (otros) {
+      var zona = otros.closest("section");
+      elegido = false; cursoH = "todos"; pintarHorario(); pintarPrecios();
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (err) {}
+      zona.scrollIntoView({ behavior: "instant" });
+    }
     var cur = e.target.closest("[data-ir]");
-    if (cur) { cursoH = cursoP = cur.dataset.ir; pintarHorario(); pintarPrecios(); document.getElementById("v-horario").scrollIntoView({ behavior: "smooth" }); }
+    if (cur) { elegido = true; cursoH = cursoP = cur.dataset.ir; pintarHorario(); pintarPrecios(); document.getElementById("v-horario").scrollIntoView({ behavior: "smooth" }); }
   });
   // verano.html#acro abre la página con ese curso ya elegido
   function desdeEnlace() {
     var k = location.hash.slice(1);
     if (!CURSOS.some(function (c) { return c.k === k; })) return false;
-    cursoH = cursoP = k;
+    elegido = true; cursoH = cursoP = k;
     return true;
   }
   var directo = desdeEnlace();
@@ -327,6 +339,6 @@
   <a class="btn btn-orange" href="verano.html#v-precios">Ver precios e inscribirme</a>
   <a class="btn wa" href="https://wa.me/51993813336?text=Hola%20Acroflex%20%F0%9F%A4%B8%20Quiero%20informaci%C3%B3n%20para%20inscribirme" target="_blank" rel="noopener" aria-label="WhatsApp"><svg fill="#fff" width="24" height="24" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
 </div>
-<script src="web.js?v=47e3410f"></script>
+<script src="web.js?v=2f6376aa"></script>
 </body>
 </html>

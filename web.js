@@ -124,9 +124,8 @@ function htmlHorario(curso) {
   const h = HORARIOS[curso];
   const dias = DIAS.map((dia, i) => {
     const turnos = h.turnos.filter((t) => t[0] === i);
-    const horas = turnos.length
-      ? turnos.map((t) => `<button type="button" class="hora${t[3] ? " int" : ""}" data-curso="${curso}" data-dia="${dia}" data-hora="${t[1]}" data-fin="${t[2]}"${t[3] ? " data-int" : ""}>${t[1]}<small>${t[3] ? "Intensivo · " : ""}hasta ${t[2]}${t[4] ? `<em>${t[4]}</em>` : ""}</small></button>`).join("")
-      : `<span class="vacio">Sin clases</span>`;
+    if (!turnos.length) return ""; // solo los días con clase
+    const horas = turnos.map((t) => `<button type="button" class="hora${t[3] ? " int" : ""}" data-curso="${curso}" data-dia="${dia}" data-hora="${t[1]}" data-fin="${t[2]}"${t[3] ? " data-int" : ""}>${t[1]}<small>${t[3] ? "Intensivo · " : ""}hasta ${t[2]}${t[4] ? `<em>${t[4]}</em>` : ""}</small></button>`).join("");
     return `<div class="dia${i === hoy ? " hoy" : ""}"><h4>${dia}${i === hoy ? "<small>Hoy</small>" : ""}</h4><div class="horas">${horas}</div></div>`;
   }).join("");
   return `${AVISO_MESES}<p class="horario-info">${h.info}</p><div class="semana">${dias}</div>`;
