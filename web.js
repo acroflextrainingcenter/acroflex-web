@@ -3,7 +3,7 @@
 
 const COMPRAR = "https://acroflex-reservas.vercel.app/comprar/";
 const DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
-const NOMBRES = { adultos: "Jóvenes y Adultos", flexipower: "FlexiPower", teens: "Teens" };
+const NOMBRES = { adultos: "Jóvenes y Adultos", flexipower: "FlexiPower", teens: "Teens", acrodance: "Acrodance", base: "Base Atleta" };
 
 // Horarios vigentes desde el 4 de enero de 2027 (los mismos de _fuente/verano-turnos.json y del panel). Cada turno: [día 0=lunes, "inicio", "fin", intensivo?]
 const HORARIOS = {
@@ -41,7 +41,32 @@ const HORARIOS = {
       [5, "9:00 am", "10:25 am"], [5, "4:30 pm", "5:55 pm"],
     ],
   },
+  // en estos dos, cada turno es para una edad (último dato)
+  acrodance: {
+    info: "<span><b>Acrodance</b> · niños, jóvenes y adultos</span><span>Clases de <b>1 h 25 min</b></span>",
+    turnos: [
+      [0, "9:00 pm", "10:25 pm", false, "Desde 14 años"],
+      [1, "3:00 pm", "4:25 pm", false, "7 a 13 años"],
+      [2, "9:00 pm", "10:25 pm", false, "Desde 14 años"],
+      [3, "3:00 pm", "4:25 pm", false, "7 a 13 años"],
+      [4, "6:30 pm", "7:55 pm", false, "Mixto: desde 7 años"],
+    ],
+  },
+  base: {
+    info: "<span><b>Base Atleta</b> · niños, jóvenes y adultos</span><span>Clases de <b>55 min</b></span>",
+    turnos: [
+      [0, "4:00 pm", "4:55 pm", false, "7 a 13 años"],
+      [1, "8:00 am", "8:55 am", false, "Desde 14 años"],
+      [2, "4:00 pm", "4:55 pm", false, "7 a 13 años"],
+      [3, "8:00 am", "8:55 am", false, "Desde 14 años"],
+      [6, "8:30 am", "9:25 am", false, "Desde 14 años"],
+    ],
+  },
 };
+
+// Estos horarios son de enero y febrero; desde marzo pueden cambiar (Camila, 1-ene-2027). El aviso se retira solo al terminar febrero.
+const AVISO_MESES = Date.now() <= Date.parse("2027-02-28T23:59:59-05:00")
+  ? '<p class="meses"><b>📅 Horarios de enero y febrero</b><span>Desde marzo pueden cambiar.</span></p>' : "";
 
 const PRECIOS = {
   adultos: {
@@ -100,11 +125,11 @@ function htmlHorario(curso) {
   const dias = DIAS.map((dia, i) => {
     const turnos = h.turnos.filter((t) => t[0] === i);
     const horas = turnos.length
-      ? turnos.map((t) => `<button type="button" class="hora${t[3] ? " int" : ""}" data-curso="${curso}" data-dia="${dia}" data-hora="${t[1]}" data-fin="${t[2]}"${t[3] ? " data-int" : ""}>${t[1]}<small>${t[3] ? "Intensivo · " : ""}hasta ${t[2]}</small></button>`).join("")
+      ? turnos.map((t) => `<button type="button" class="hora${t[3] ? " int" : ""}" data-curso="${curso}" data-dia="${dia}" data-hora="${t[1]}" data-fin="${t[2]}"${t[3] ? " data-int" : ""}>${t[1]}<small>${t[3] ? "Intensivo · " : ""}hasta ${t[2]}${t[4] ? `<em>${t[4]}</em>` : ""}</small></button>`).join("")
       : `<span class="vacio">Sin clases</span>`;
     return `<div class="dia${i === hoy ? " hoy" : ""}"><h4>${dia}${i === hoy ? "<small>Hoy</small>" : ""}</h4><div class="horas">${horas}</div></div>`;
   }).join("");
-  return `<p class="horario-info">${h.info}</p><div class="semana">${dias}</div>`;
+  return `${AVISO_MESES}<p class="horario-info">${h.info}</p><div class="semana">${dias}</div>`;
 }
 
 function htmlPrecios(curso) {
@@ -282,13 +307,13 @@ document.addEventListener("click", (e) => {
 });
 
 // Al tocar un horario: comprar o escribir por WhatsApp con ese horario ya escrito.
-const PAGINA_CURSO = { adultos: "curso-jovenes-adultos.html", flexipower: "curso-flexipower.html", teens: "curso-teens.html" };
-const NOMBRE_LARGO = { adultos: "Acroflex Jóvenes y Adultos", flexipower: "FlexiPower", teens: "Acroflex Teens" };
+const PAGINA_CURSO = { adultos: "curso-jovenes-adultos.html", flexipower: "curso-flexipower.html", teens: "curso-teens.html", acrodance: "verano.html#acro", base: "verano.html#base" };
+const NOMBRE_LARGO = { adultos: "Acroflex Jóvenes y Adultos", flexipower: "FlexiPower", teens: "Acroflex Teens", acrodance: "Acrodance", base: "Base Atleta" };
 
 function urlComprar(curso) {
   if (document.querySelector(`.af-grupo#${curso}`)) return `#${curso}`; // en Precios y horarios: los paquetes están en la misma sección
   const aqui = document.querySelector(`[data-bloque="precio"][data-curso="${curso}"]`);
-  return aqui && !aqui.hasAttribute("data-tabs") ? "#precios" : PAGINA_CURSO[curso] + "#precios";
+  return aqui && !aqui.hasAttribute("data-tabs") ? "#precios" : PAGINA_CURSO[curso].includes("#") ? PAGINA_CURSO[curso] : PAGINA_CURSO[curso] + "#precios";
 }
 
 function abrirHorario(b) {
@@ -394,3 +419,79 @@ if (PRECIOS_PAUSADOS) {
   }
   document.querySelectorAll('[data-bloque="precio"],#v-tabla,#packs .packs').forEach((el) => el.insertAdjacentHTML("beforebegin", aviso));
 }
+
+/* ---------- Animaciones al bajar (Camila, 1-ene-2027) ----------
+   Cada bloque entra cuando aparece en pantalla. Solo se esconde lo que está más abajo de lo visible; si el equipo pide
+   menos movimiento, o el navegador es antiguo, la página se ve completa y quieta. */
+(() => {
+  if (!("IntersectionObserver" in window) || !Element.prototype.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ENTRADAS = {
+    sube: { opacity: 0, translate: "0 56px" },
+    izq: { opacity: 0, translate: "-64px 0" },
+    der: { opacity: 0, translate: "64px 0" },
+    crece: { opacity: 0, scale: "0.86" },
+    foto: { opacity: 0, scale: "1.12", clipPath: "inset(18% 12% 18% 12% round 28px)" },
+  };
+  const PIEZAS = {
+    sube: ".sec-head,.meses,.curso,.resena,.v-semana,.v-aviso,.v-precios,.v-cursos>*,.v-cgc>*,.af-grupo>h2,.af-card,.af-horario,.af-note,.af-pago,.etapa,.clase-paso,.faq>details,.reglas,.extra,.local-datos,.cierre .wrap>*,[data-horario],[data-precios]",
+    izq: ".cuidado,.ubica-card,.hero-2da .hero-in>div:first-child>:not(.logros-grid),.check-list>li",
+    der: ".mapa,.hero-2da .hero-pics",
+    crece: ".logro,.progreso-flecha,.v-chips",
+    foto: ".local-galeria>figure,.aprende-fotos>figure,.seguro-pics>*",
+  };
+  const entra = (el, tipo, espera) => el.animate([ENTRADAS[tipo], {}], { duration: 750, delay: espera, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+
+  const pendientes = new Map();
+  const mira = new IntersectionObserver((vistas) => {
+    vistas.filter((v) => v.isIntersecting && pendientes.has(v.target)).forEach((v, i) => {
+      const el = v.target, tipo = pendientes.get(el);
+      pendientes.delete(el); mira.unobserve(el);
+      entra(el, tipo, Math.min(i, 5) * 95);
+      el.classList.remove("an-espera");
+    });
+  }, { rootMargin: "0px 0px -9% 0px" });
+  for (const [tipo, sel] of Object.entries(PIEZAS)) {
+    for (const el of document.querySelectorAll(sel)) {
+      const r = el.getBoundingClientRect();
+      // lo que ya se ve, o lo que va dentro de otra pieza, no se esconde
+      if (pendientes.has(el) || (r.height && r.top < innerHeight) || el.parentElement.closest(".an-espera")) continue;
+      pendientes.set(el, tipo); el.classList.add("an-espera"); mira.observe(el);
+    }
+  }
+  addEventListener("beforeprint", () => { for (const el of pendientes.keys()) el.classList.remove("an-espera"); });
+
+  // La portada entra al abrir la página
+  const portada = document.querySelector(".ver:not([hidden])");
+  if (portada && scrollY < 50) {
+    // el título y la foto se mueven sin desaparecer, para que la portada se lea desde el primer instante
+    portada.querySelector("h1")?.animate([{ translate: "0 44px", scale: "0.94" }, {}], { duration: 900, easing: "cubic-bezier(.2,.8,.2,1)" });
+    portada.querySelector(".ver-foto")?.animate([{ scale: "1.1" }, {}], { duration: 1600, easing: "cubic-bezier(.2,.8,.2,1)" });
+    portada.querySelectorAll(".ver-chip,.ver-lead,.ver-promo,.hero-ctas,.ver-lugar").forEach((el, i) => entra(el, "sube", 120 + i * 90));
+    portada.querySelectorAll(".ver-cursos a").forEach((el, i) => entra(el, "sube", 450 + i * 80));
+  }
+
+  // Lo que se mueve junto con el dedo: barra de avance, título y fotos de la portada
+  const barra = document.createElement("div");
+  barra.className = "an-avance"; barra.setAttribute("aria-hidden", "true"); document.body.append(barra);
+  const titulo = portada?.querySelector("h1"), anio = titulo?.querySelector("span"), fotoVer = portada?.querySelector(".ver-foto img");
+  const fotos = [...document.querySelectorAll(".hero-pics figure,.p-hero-foto")];
+  let pedido = 0;
+  const mueve = () => {
+    pedido = 0;
+    const y = scrollY, alto = document.documentElement.scrollHeight - innerHeight;
+    barra.style.scale = `${alto > 0 ? Math.min(1, y / alto) : 0} 1`;
+    if (portada && y < portada.offsetHeight + 100) {
+      const p = Math.min(1, y / portada.offsetHeight);
+      if (titulo) titulo.style.translate = `${-p * 50}px 0`;
+      if (anio) anio.style.translate = `${p * 130}px 0`;
+      if (fotoVer) fotoVer.style.scale = String(1 + p * 0.28);
+      portada.style.setProperty("--an-sol", `${p * 190}px`);
+    }
+    fotos.forEach((f, i) => {
+      const r = f.getBoundingClientRect();
+      if (r.bottom > -80 && r.top < innerHeight + 80) f.style.translate = `0 ${((r.top + r.height / 2 - innerHeight / 2) / innerHeight * (i % 2 ? -34 : 26)).toFixed(1)}px`;
+    });
+  };
+  addEventListener("scroll", () => { if (!pedido) pedido = requestAnimationFrame(mueve); }, { passive: true });
+  mueve();
+})();
