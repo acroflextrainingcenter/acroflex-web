@@ -622,7 +622,7 @@ main{overflow-x:clip}
 .cursos-grid .c-acro,.cursos-grid .c-base{--alto:290px;background:var(--navy)}
 .cursos-grid .c-acro img,.cursos-grid .c-base img{height:var(--alto);bottom:auto}
 .cursos-grid .c-acro img{object-position:36% 50%}
-.cursos-grid .c-base img{object-position:50% 9%}
+.cursos-grid .c-base img{object-position:58% 50%}
 .cursos-grid .c-acro::after,.cursos-grid .c-base::after{background:linear-gradient(180deg,rgba(7,11,51,0) calc(var(--alto) - 70px),var(--navy) var(--alto))}
 @media(max-width:700px){.cursos-grid .c-acro,.cursos-grid .c-base{--alto:250px;min-height:420px}}
 
@@ -647,3 +647,4 @@ main{overflow-x:clip}
 @media(max-width:700px){.v-ahorro{font-size:.74rem;padding-left:7px;padding-right:7px}}
 /* celular: "Comprar" siempre en una sola línea */
 @media(max-width:700px){a.v-comprar{white-space:nowrap;padding-left:11px;padding-right:11px}}
+.v-curso[data-ir=base] img{object-position:64% 50%}
