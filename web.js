@@ -5,17 +5,17 @@ const COMPRAR = "https://acroflex-reservas.vercel.app/comprar/";
 const DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
 const NOMBRES = { adultos: "Jóvenes y Adultos", flexipower: "FlexiPower", teens: "Teens" };
 
-// Horarios vigentes (oct/nov 2026). Cada turno: [día 0=lunes, "inicio", "fin", intensivo?]
+// Horarios vigentes desde el 4 de enero de 2027 (los mismos de _fuente/verano-turnos.json y del panel). Cada turno: [día 0=lunes, "inicio", "fin", intensivo?]
 const HORARIOS = {
   adultos: {
     info: "<span><b>Acroflex Jóvenes y Adultos</b> · desde 14 años</span><span>Clases de <b>1 h 25 min</b> · intensivos de <b>2 h</b></span>",
     turnos: [
-      [0, "6:30 pm", "7:55 pm"],
-      [1, "6:30 am", "7:55 am"], [1, "10:00 am", "11:25 am"], [1, "11:30 am", "12:55 pm"], [1, "7:00 pm", "8:25 pm"], [1, "8:30 pm", "9:55 pm"],
-      [2, "11:30 am", "12:55 pm"], [2, "6:30 pm", "7:55 pm"],
-      [3, "6:30 am", "7:55 am"], [3, "10:00 am", "11:25 am"], [3, "11:30 am", "12:55 pm"], [3, "7:00 pm", "8:25 pm"], [3, "8:30 pm", "9:55 pm"],
+      [0, "8:30 am", "9:55 am"], [0, "11:30 am", "12:55 pm"], [0, "6:30 pm", "7:55 pm"],
+      [1, "6:30 am", "7:55 am"], [1, "11:30 am", "12:55 pm"], [1, "7:00 pm", "8:25 pm"], [1, "8:30 pm", "9:55 pm"],
+      [2, "8:30 am", "9:55 am"], [2, "11:30 am", "12:55 pm"], [2, "6:30 pm", "7:55 pm"],
+      [3, "6:30 am", "7:55 am"], [3, "11:30 am", "12:55 pm"], [3, "7:00 pm", "8:25 pm"], [3, "8:30 pm", "9:55 pm"],
       [4, "11:30 am", "12:55 pm"],
-      [5, "7:30 am", "8:55 am"], [5, "10:30 am", "11:55 am"], [5, "3:00 pm", "4:25 pm"],
+      [5, "7:30 am", "8:55 am"], [5, "10:30 am", "11:55 am"], [5, "6:00 pm", "7:25 pm"],
       [6, "9:30 am", "11:30 am", true], [6, "11:30 am", "1:30 pm", true],
     ],
   },
@@ -33,10 +33,11 @@ const HORARIOS = {
   teens: {
     info: "<span><b>Acroflex Teens</b> · de 7 a 13 años</span><span>Clases de <b>1 h 25 min</b></span>",
     turnos: [
-      [0, "5:00 pm", "6:25 pm"],
-      [1, "4:30 pm", "5:55 pm"],
-      [2, "5:00 pm", "6:25 pm"],
-      [3, "4:30 pm", "5:55 pm"],
+      [0, "10:00 am", "11:25 am"], [0, "5:00 pm", "6:25 pm"],
+      [1, "10:00 am", "11:25 am"], [1, "4:30 pm", "5:55 pm"],
+      [2, "10:00 am", "11:25 am"], [2, "5:00 pm", "6:25 pm"],
+      [3, "10:00 am", "11:25 am"], [3, "4:30 pm", "5:55 pm"],
+      [4, "10:00 am", "11:25 am"],
       [5, "9:00 am", "10:25 am"], [5, "4:30 pm", "5:55 pm"],
     ],
   },
