@@ -635,3 +635,15 @@ main{overflow-x:clip}
 /* al tocar un curso se ve solo ese curso; con este botón se vuelve a todos */
 .v-otros{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;justify-self:start}
 @media(max-width:700px){.v-chips:has(.v-otros){display:block}}
+
+/* avisos de precios en guiones */
+.v-aviso ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.v-aviso li,.v-lista li{position:relative;padding-left:18px;line-height:1.35}
+.v-aviso li::before,.v-lista li::before{content:"–";position:absolute;left:0;font-weight:800;color:var(--orange)}
+.v-lista{list-style:none;padding:0;display:grid;gap:6px}
+.v-lista[hidden]{display:none}
+.v-lista+.v-lista{margin-top:6px}
+.v-ahorro{white-space:nowrap}
+@media(max-width:700px){.v-ahorro{font-size:.74rem;padding-left:7px;padding-right:7px}}
+/* celular: "Comprar" siempre en una sola línea */
+@media(max-width:700px){a.v-comprar{white-space:nowrap;padding-left:11px;padding-right:11px}}

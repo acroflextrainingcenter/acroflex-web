@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="sitio.css?v=7c85be7e" />
-<link rel="stylesheet" href="web.css?v=71b0b9ef" />
+<link rel="stylesheet" href="web.css?v=79b9cfb3" />
 <!-- Microsoft Clarity (proyecto "Acroflex"): mapas de calor y grabaciones de visitas; solo en el dominio real -->
 <script>if(/acroflextrainingcenter\.com$/.test(location.hostname))(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z87hg6o7b9");</script>
 </head>
@@ -123,7 +123,15 @@
     <div class="modo" role="group" aria-label="¿Ya entrenas en Acroflex?"><button type="button" data-vmodo="nuevo">Es mi primera vez</button><button type="button" data-vmodo="estudiante">Ya soy estudiante</button></div>
     <div class="v-aviso" id="v-aviso"></div>
     <div class="v-precios" id="v-tabla"></div>
-    <p class="nota" id="v-nota-packs">Los packs se pagan completos por adelantado, en un solo pago, y cada mes cuenta desde su primera clase. <b>Todas las clases de los packs se usan hasta el 31 de marzo de 2027.</b> No se suman con otros descuentos. Pago con tarjeta o con Yape/Plin al 923 043 284 (por el momento, sale a nombre de Milagritos Robles) (subes la captura y te confirmamos en el día).</p>
+<ul class="nota v-lista" id="v-nota-packs">
+      <li>Cada mes cuenta desde su primera clase</li>
+      <li><b>Usa todas las clases de tu pack hasta el 31 de marzo de 2027</b></li>
+      <li>No se suma con otros descuentos</li>
+    </ul>
+    <ul class="nota v-lista">
+      <li><b>Pagas con tarjeta o con Yape/Plin:</b> 923 043 284 (por el momento, sale a nombre de Milagritos Robles)</li>
+      <li>Con Yape/Plin, subes la captura y te confirmamos en el día</li>
+    </ul>
   </div>
 </section>
 
@@ -249,14 +257,17 @@
     var filas = [4, 8, 12].map(function (n, i) { return fila(n + " clases", "al mes · " + n / 4 + " por semana", c.p[i], n, c.slug + "-" + n); }).join("");
     if (c.int) filas += fila(c.int.txt, "4 clases al mes", c.int.p, 4, c.int.slug);
     document.getElementById("v-tabla").innerHTML = '<table class="v-tabla"><thead><tr><th>' + esc(c.n) + "</th><th>1 mes</th>" + (HAY2 ? "<th>Pack 2 meses" + (c.enero ? "<small>enero y febrero</small>" : "") + "</th>" : "") + (HAY3 ? "<th>Pack 3 meses" + (c.enero ? "<small>enero a marzo</small>" : "") + "</th>" : "") + "</tr></thead><tbody>" + filas + "</tbody></table>" +
-      '<p style="margin:14px 0 0;font-size:.92rem;color:var(--muted)">Pagas con tarjeta o con Yape en la página de compra. ¿Dudas? <a target="_blank" rel="noopener" href="https://wa.me/51993813336?text=' + encodeURIComponent("Hola Acroflex 🤸 Quiero inscribirme en " + c.n + " de verano. ¿Me ayudas con el pack?") + '">Escríbenos por WhatsApp</a>.</p>';
+      '<p style="margin:14px 0 0;font-size:.92rem;color:var(--muted)">¿Dudas? <a target="_blank" rel="noopener" href="https://wa.me/51993813336?text=' + encodeURIComponent("Hola Acroflex 🤸 Quiero inscribirme en " + c.n + " de verano. ¿Me ayudas con el pack?") + '">Escríbenos por WhatsApp</a>.</p>';
+    // en guiones y corto: la gente no lee párrafos (Camila, 1-ene-2027)
     var aviso = [];
-    if (c.enero) aviso.push("🆕 " + c.n + " es un curso nuevo: empieza en enero. El pack de 2 meses es enero y febrero, y el de 3 meses, de enero a marzo.");
-    if (PROMO) aviso.push("🔥 <b>Preventa especial hasta el domingo 3 de enero, 11:59 p. m.</b> Desde el 4 de enero, los packs vuelven a precio regular.");
-    if (modo === "nuevo") aviso.push(c.sinMat ? "🎉 En " + c.n + " tu matrícula es <b>S/ 0</b> hasta el domingo 31 de enero, también si pagas 1 mes." : PROMO ? "🎉 En los packs de 2 y 3 meses tu matrícula es <b>S/ 0</b>. Si pagas 1 mes, la matrícula es S/ 50 (solo la primera vez)." : "La matrícula es S/ 50 y se paga solo la primera vez.");
-    else aviso.push("💙 Como ya eres estudiante, no pagas matrícula" + (PROMO ? " y tus packs tienen más descuento." : "."));
-    if (HAY2) aviso.push("💰 Los packs son con <b>pago completo por adelantado</b>.");
-    document.getElementById("v-aviso").innerHTML = aviso.join("<br>");
+    if (c.enero) aviso.push("<b>Curso nuevo:</b> empieza en enero");
+    if (modo !== "nuevo") aviso.push("<b>Sin matrícula</b>" + (PROMO ? " y más descuento en packs" : ""));
+    else if (c.sinMat) aviso.push("<b>Matrícula S/ 0</b> hasta el 31 de enero");
+    else if (PROMO) aviso.push("<b>Matrícula S/ 0</b> en packs de 2 y 3 meses", "<b>1 mes:</b> matrícula S/ 50, solo la primera vez");
+    else aviso.push("<b>Matrícula S/ 50</b>, solo la primera vez");
+    if (PROMO) aviso.push("<b>Preventa de packs:</b> hasta el domingo 3 de enero, 11:59 p. m.");
+    if (HAY2) aviso.push("<b>Packs:</b> pago completo por adelantado");
+    document.getElementById("v-aviso").innerHTML = "<ul><li>" + aviso.join("</li><li>") + "</li></ul>";
   }
 
   document.getElementById("v-cgc").innerHTML = CGC.map(function (c) {
