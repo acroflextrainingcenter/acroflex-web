@@ -239,7 +239,17 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
     var cur = e.target.closest("[data-ir]");
     if (cur) { cursoH = cursoP = cur.dataset.ir; pintarHorario(); pintarPrecios(); document.getElementById("v-horario").scrollIntoView({ behavior: "smooth" }); }
   });
+  // verano.html#acro abre la página con ese curso ya elegido
+  function desdeEnlace() {
+    var k = location.hash.slice(1);
+    if (!CURSOS.some(function (c) { return c.k === k; })) return false;
+    cursoH = cursoP = k;
+    return true;
+  }
+  var directo = desdeEnlace();
   pintarHorario();
   pintarPrecios();
+  if (directo) window.addEventListener("load", function () { setTimeout(function () { document.getElementById("v-horario").scrollIntoView({ behavior: "instant" }); }, 60); });
+  window.addEventListener("hashchange", function () { if (desdeEnlace()) { pintarHorario(); pintarPrecios(); document.getElementById("v-horario").scrollIntoView({ behavior: "smooth" }); } });
 })();
 </script>

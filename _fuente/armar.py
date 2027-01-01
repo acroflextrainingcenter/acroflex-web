@@ -45,6 +45,8 @@ CURSOS = [
     ("curso-jovenes-adultos.html", "Jóvenes y Adultos", "Desde 14 años"),
     ("curso-flexipower.html", "FlexiPower", "Desde 15 años"),
     ("curso-teens.html", "Teens", "De 7 a 13 años"),
+    ("verano.html#acro", "Acrodance · nuevo", "Niños, jóvenes y adultos"),
+    ("verano.html#base", "Base Atleta · nuevo", "Niños, jóvenes y adultos"),
     ("clases-1a1.html", "Clases 1:1", "Personalizadas"),
 ]
 
@@ -69,7 +71,7 @@ def menu(activo, archivo=""):
         '<!-- MENU -->\n<header class="top">\n  <div class="wrap top-in">\n'
         '    <a class="top-logo" href="index.html" aria-label="Acroflex, inicio"><img src="logo.png" alt="Acroflex Training Center" width="54" height="54" /></a>\n'
         f'    <nav class="menu" aria-label="Menú principal">{"".join(items)}<a class="mi-cuenta" href="https://acroflex-reservas.vercel.app/entrar">Mi cuenta</a></nav>\n'
-        '    <a class="btn btn-orange top-cta" href="paquetes.html">Inscríbete</a>\n'
+        '    <a class="btn btn-orange top-cta" href="verano.html#v-precios">Inscríbete</a>\n'
         '    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>\n'
         '  </div>\n</header>\n<!-- /MENU -->'
     )
@@ -79,7 +81,7 @@ def flotantes():
     wa_blanco = WA_SVG.replace("<svg", '<svg fill="#fff" width="24" height="24"')
     return (
         f'<a class="wa-flota" href="{WA}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">{WA_SVG}</a>\n'
-        '<div class="barra-movil">\n  <a class="btn btn-orange" href="paquetes.html">Ver precios e inscribirme</a>\n'
+        '<div class="barra-movil">\n  <a class="btn btn-orange" href="verano.html#v-precios">Ver precios e inscribirme</a>\n'
         f'  <a class="btn wa" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{wa_blanco}</a>\n</div>'
     )
 
