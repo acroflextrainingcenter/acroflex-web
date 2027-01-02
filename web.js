@@ -469,7 +469,7 @@ document.querySelectorAll(".clase-pasos").forEach((caja) => {
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   caja.className = "clase-viva";
   caja.innerHTML = `<div class="h-foto">${pasos.map((p, i) => `<figure><img src="${p.foto}" alt="" loading="lazy" decoding="async" /><figcaption><i aria-hidden="true">${i + 1}</i><b>${p.t}</b><span>${p.d}</span></figcaption></figure>`).join("")}
-    ${quieto ? "" : '<button type="button" class="h-pausa" aria-label="Pausar"></button>'}</div>
+    ${quieto ? "" : '<button type="button" class="h-pausa" aria-label="Pausar"></button>'}<button type="button" class="h-sig" aria-label="Siguiente paso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button></div>
     <div class="h-pasos" role="group" aria-label="Pasos de la clase">${pasos.map((p, i) => `<button type="button" aria-label="Paso ${i + 1}: ${p.t}"><em><u></u></em><b>${i + 1}. ${p.t}</b><span>${p.d}</span></button>`).join("")}</div>`;
   const fotos = [...caja.querySelectorAll("figure")], botones = [...caja.querySelectorAll(".h-pasos button")];
   let actual = -1, pausa = quieto;
@@ -485,6 +485,7 @@ document.querySelectorAll(".clase-pasos").forEach((caja) => {
   const corre = (ve) => caja.classList.toggle("corre", ve && !pausa);
   let aLaVista = false;
   botones.forEach((b, i) => { b.addEventListener("click", () => ir(i)); b.addEventListener("animationend", () => ir(i + 1)); });
+  caja.querySelector(".h-sig").addEventListener("click", () => ir(actual + 1));
   caja.querySelector(".h-pausa")?.addEventListener("click", (e) => {
     pausa = !pausa;
     caja.classList.toggle("en-pausa", pausa);

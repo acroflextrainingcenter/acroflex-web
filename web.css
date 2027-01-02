@@ -747,13 +747,16 @@ table.v-tabla td small s{color:#666c92}
 .h-foto figure.ve{opacity:1}
 .h-foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);-webkit-user-drag:none;pointer-events:none}
 .h-foto figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,51,.45),transparent 22%,transparent 42%,rgba(7,11,51,.92))}
-.h-foto figcaption{position:absolute;z-index:1;left:24px;right:84px;bottom:24px;color:#fff;display:grid}
+.h-foto figcaption{position:absolute;z-index:1;left:24px;right:94px;bottom:24px;color:#fff;display:grid}
 .h-foto figcaption i{font:400 4.6rem/1 'Anton',sans-serif;color:#ffc42e}
 .h-foto figcaption b{font:400 2.2rem/1.1 'Anton',sans-serif;text-transform:uppercase;margin-top:6px}
 .h-foto figcaption span{margin-top:8px;font-size:1.05rem;font-weight:600}
-.h-pausa{position:absolute;z-index:3;right:18px;bottom:20px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(7,11,51,.72);cursor:pointer}
-.h-pausa::before{content:"";position:absolute;inset:16px 17px;border:solid #fff;border-width:0 5px}
-.en-pausa .h-pausa::before{inset:15px 14px 15px 19px;border:0;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.h-pausa{position:absolute;z-index:3;right:14px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(7,11,51,.72);cursor:pointer}
+.h-pausa::before{content:"";position:absolute;inset:15px 16px;border:solid #fff;border-width:0 4px}
+.h-sig{position:absolute;z-index:3;right:18px;bottom:22px;width:60px;height:60px;border:0;border-radius:50%;background:#ffc42e;color:#070b33;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .2s}
+.h-sig:hover{transform:scale(1.07)}
+.h-sig svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.en-pausa .h-pausa::before{inset:14px 13px 14px 17px;border:0;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
 .h-pasos{display:grid;gap:10px;align-content:center}
 .h-pasos button{font:inherit;text-align:left;border:0;background:none;padding:12px 14px;border-radius:14px;cursor:pointer;color:#4a5178;display:grid;gap:4px;transition:background .3s,color .3s}
 .h-pasos button b{font-size:1.2rem}
@@ -764,10 +767,12 @@ table.v-tabla td small s{color:#666c92}
 .h-pasos [aria-pressed="true"] u{animation:h-barra 4.5s linear forwards paused}
 .corre .h-pasos [aria-pressed="true"] u{animation-play-state:running}
 @keyframes h-barra{to{transform:none}}
+@keyframes h-avanza{0%,70%,100%{transform:none}80%{transform:translateX(5px)}90%{transform:translateX(-2px)}}
 @keyframes h-zoom{from{transform:scale(1.02)}to{transform:scale(1.14)}}
 @keyframes h-sube{from{opacity:0;transform:translateY(26px)}}
 @keyframes h-salta{0%{opacity:0;transform:scale(.3) rotate(-14deg)}70%{transform:scale(1.14)}}
 @media(prefers-reduced-motion:no-preference){
+  .corre .h-sig svg{animation:h-avanza 2.2s ease-in-out infinite}
   .h-foto .ve img{animation:h-zoom 5.4s ease-out both}
   .h-foto .ve i{animation:h-salta .55s both;transform-origin:left bottom}
   .h-foto .ve b{animation:h-sube .5s .12s both}
@@ -777,6 +782,7 @@ table.v-tabla td small s{color:#666c92}
 @media(prefers-reduced-motion:reduce){.h-pasos [aria-pressed="true"] u{animation:none;transform:none}.h-foto figure{transition:none}}
 @media(max-width:860px){
   .clase-viva{display:block}
+  .h-pausa{top:44px}
   .h-foto{aspect-ratio:4/5;max-height:74vh;width:100%}
   .h-pasos{position:absolute;z-index:2;top:4px;left:14px;right:14px;grid-template-columns:repeat(4,1fr);gap:0}
   .h-pasos button,.h-pasos button[aria-pressed="true"]{min-height:44px;padding:0 4px;background:none;box-shadow:none;align-content:center}
