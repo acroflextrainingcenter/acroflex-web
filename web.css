@@ -1,7 +1,7 @@
 /* Estilos de la web de Acroflex (todas las páginas nuevas). */
 :root{
   --navy:#070b33; --navy2:#0d1456; --blue:#2a33ff; --blue2:#4d5bff; --sky:#6fd3ff;
-  --orange:#ff7a1a; --orange2:#ff9a4a; --pink:#ff4fa3;
+  --orange:#f2ab00; --orange2:#ffdc7a; --pink:#ff4fa3;
   --ink:#10142f; --muted:#5a6086; --line:#e4e7f4; --wash:#f4f6ff; --white:#fff;
   --r:22px;
 }
@@ -36,7 +36,7 @@ a{color:inherit}
 /* hero */
 .hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:64px 0 90px}
 .hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(circle,rgba(42,51,255,.55),transparent 62%);pointer-events:none}
-.hero::after{content:"";position:absolute;left:-15%;bottom:-40%;width:60vw;height:60vw;max-width:760px;max-height:760px;background:radial-gradient(circle,rgba(255,122,26,.32),transparent 60%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-15%;bottom:-40%;width:60vw;height:60vw;max-width:760px;max-height:760px;background:radial-gradient(circle,rgba(242,171,0,.32),transparent 60%);pointer-events:none}
 .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
 .hero h1{font-size:clamp(3rem,8.4vw,6.2rem)}
 .hero h1 .grad{background:linear-gradient(92deg,var(--orange) 0%,var(--pink) 55%,var(--blue2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -112,7 +112,7 @@ a{color:inherit}
 .horario-info b{color:var(--ink)}
 .semana{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
 .dia{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 12px;min-height:150px}
-.dia.hoy{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,122,26,.16)}
+.dia.hoy{border-color:var(--orange);box-shadow:0 0 0 3px rgba(242,171,0,.16)}
 .dia h4{margin:0 0 10px;font-size:.95rem;font-weight:800;display:flex;justify-content:space-between;align-items:center}
 .dia h4 small{font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--cta);padding:2px 7px;border-radius:999px}
 .hora{display:block;background:var(--wash);border-radius:11px;padding:8px 10px;margin-bottom:7px;font-weight:700;font-size:.92rem;line-height:1.2}
@@ -177,7 +177,7 @@ a{color:inherit}
 .seguro .sec-head p{color:#c9cef5}
 .puntos{display:grid;gap:14px}
 .punto{display:flex;gap:15px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px 18px}
-.punto i{font-style:normal;width:42px;height:42px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;background:rgba(255,122,26,.18);color:var(--orange2);font-weight:800;font-size:1.1rem}
+.punto i{font-style:normal;width:42px;height:42px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;background:rgba(242,171,0,.18);color:var(--orange2);font-weight:800;font-size:1.1rem}
 .punto b{display:block;font-size:1.05rem}
 .punto span{color:#c9cef5;font-size:.95rem}
 .seguro-pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -276,7 +276,7 @@ a{color:inherit}
 /* cabecera de páginas internas */
 .p-hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:56px 0 64px}
 .p-hero::before{content:"";position:absolute;right:-10%;top:-40%;width:60vw;height:60vw;max-width:760px;max-height:760px;background:radial-gradient(circle,rgba(42,51,255,.5),transparent 62%)}
-.p-hero::after{content:"";position:absolute;left:-12%;bottom:-60%;width:50vw;height:50vw;max-width:620px;max-height:620px;background:radial-gradient(circle,rgba(255,122,26,.28),transparent 60%)}
+.p-hero::after{content:"";position:absolute;left:-12%;bottom:-60%;width:50vw;height:50vw;max-width:620px;max-height:620px;background:radial-gradient(circle,rgba(242,171,0,.28),transparent 60%)}
 .p-hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
 .p-hero.solo .p-hero-in{grid-template-columns:1fr;max-width:820px}
 .p-hero h1{font-size:clamp(2.7rem,7vw,5rem);margin-top:12px}
@@ -439,14 +439,15 @@ button.hora.int:hover{background:#ffe6cf;box-shadow:0 0 0 2px var(--orange)}
 .edad-q{margin:0 0 14px;font-weight:800;font-size:1.25rem;color:#0a0f3d}
 .edad-op{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .edad-op button{font:inherit;text-align:left;cursor:pointer;border:3px solid transparent;background:linear-gradient(135deg,#2a33ff,#0a0f3d);border-radius:18px;padding:20px 22px;color:#fff;box-shadow:0 12px 28px rgba(42,51,255,.28);transition:transform .15s,box-shadow .15s,border-color .15s}
-.edad-op button[data-ver="teens"]{background:linear-gradient(135deg,#ff9a1a,#e0620a);box-shadow:0 12px 28px rgba(224,98,10,.3)}
+.edad-op button[data-ver="teens"]{background:#ffc42e;color:#070b33;box-shadow:0 12px 28px rgba(242,171,0,.3)}
+.edad-op button[data-ver="teens"] b{color:#070b33}.edad-op button[data-ver="teens"] span{color:#070b33}.edad-op button[data-ver="teens"].activo{border-color:#0a0f3d}
 .edad-op button b{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:2.1rem;line-height:1;color:#fff}
 .edad-op button span{display:block;margin-top:8px;font-weight:600;color:rgba(255,255,255,.88);line-height:1.35}
 .edad-op button i{display:inline-block;margin-top:14px;font-style:normal;font-weight:800;font-size:.95rem;background:#fff;color:#0a0f3d;border-radius:999px;padding:8px 16px}
 .edad-op button:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(13,20,86,.3)}
 .edad-op button.activo{border-color:#ffd23f}
 .edad-nota{margin:14px 0 0;font-size:.92rem;color:#5a6086}
-.af-page .edad-nota a{color:#e0620a;font-weight:800}
+.af-page .edad-nota a{color:#2a33ff;font-weight:800}
 @media(max-width:520px){.edad-op{grid-template-columns:1fr}}
 
 /* así cuidamos tu cuerpo */
@@ -455,7 +456,7 @@ button.hora.int:hover{background:#ffe6cf;box-shadow:0 0 0 2px var(--orange)}
 .cuidado i{font-style:normal;font-size:1.6rem;line-height:1;display:block;margin-bottom:8px}
 .cuidado b{display:block;font-size:1.05rem}
 .cuidado span{color:#c9cef5;font-size:.94rem}
-.cuidado-nota{margin:16px 0 0;padding:14px 18px;border-radius:16px;background:rgba(255,122,26,.16);color:#ffe2cc;font-weight:600}
+.cuidado-nota{margin:16px 0 0;padding:14px 18px;border-radius:16px;background:rgba(242,171,0,.16);color:#ffe2cc;font-weight:600}
 .cuidado-letra{margin:10px 2px 0;font-size:.8rem;color:#9aa0cf}
 .faq .letra{display:block;margin-top:8px;font-size:.85rem;color:#8a8fae}
 @media(max-width:520px){.cuidado-grid{grid-template-columns:1fr;gap:10px}.cuidado{display:grid;grid-template-columns:34px 1fr;gap:2px 12px;padding:14px 16px}.cuidado i{grid-row:span 2;margin:0}}
@@ -651,7 +652,7 @@ main{overflow-x:clip}
 
 /* ===== Auditoría UX 1-ene-2027: lectura, toque y teclado ===== */
 /* color de los botones: se cambia solo aquí (fondo y letra) */
-:root{--orange-txt:#b04400;--cta:#ff7a1a;--cta-t:#070b33}
+:root{--orange-txt:#2a33ff;--cta:#ffc42e;--cta-t:#070b33}
 /* texto azul marino sobre naranja (blanco daba 2.6 a 1; el mínimo es 4.5 a 1) */
 .btn-orange,.af-page .btn-orange,.v-sello.o,.v-nuevo,.v-curso .v-nuevo,.v-t i,a.v-comprar,.dia h4 small,.tienda-pasos b{color:var(--cta-t)!important}
 .nota b[style*="--orange"]{background:var(--cta)!important;color:var(--cta-t)!important}
