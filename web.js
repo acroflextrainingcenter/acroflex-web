@@ -270,12 +270,44 @@ const tarjetas = [...document.querySelectorAll(".af-card")].map((card) => {
   const m = slug.match(/-(\d+)$/);
   const precio = card.querySelector(".af-precio");
   if (!m || !precio || /^(clase-suelta|1a1|particular|matricula)/.test(slug)) return null;
-  return { card, precio, original: precio.innerHTML, monto: Number(precio.textContent.replace(/[^0-9]/g, "")), dcto: dctoCyber(Number(m[1])) };
+  const meta = card.querySelector(".af-meta");
+  return { card, precio, a, slug, n: Number(m[1]), meta, metaOriginal: meta ? meta.innerHTML : "", original: precio.innerHTML, monto: Number(precio.textContent.replace(/[^0-9]/g, "")), dcto: dctoCyber(Number(m[1])) };
 }).filter(Boolean);
+// Packs de verano: son precios de cada curso, no un curso más (Camila, 1-ene-2027). Mismas reglas que verano.html y el sistema de compra.
+const antesDe = (f) => Date.now() <= Date.parse(f + "T23:59:59-05:00");
+const PACK_PROMO = antesDe("2027-01-03");
+// 0 = clase suelta
+const MESES = [0, 1].concat(antesDe("2027-02-28") ? 2 : [], antesDe("2027-01-31") ? 3 : []);
+let meses = 1;
+function dctoPack(n) {
+  if (!PACK_PROMO) return 0;
+  const tres = meses === 3;
+  if (modo === "nuevo") return n === 4 ? (tres ? 10 : 0) : tres ? 20 : 10;
+  return n === 4 ? (tres ? 40 : 20) : tres ? 60 : 40;
+}
+function pintarPack(x) {
+  const nuevo = modo === "nuevo";
+  const mat = nuevo && !PACK_PROMO ? MATRICULA : 0;
+  const total = x.monto * meses - dctoPack(x.n) + mat;
+  const regular = x.monto * meses + (nuevo ? MATRICULA : 0);
+  x.precio.innerHTML = `S/ ${total}<small>total por ${meses} meses</small>`;
+  const partes = [`${x.n * meses} clases en total`];
+  if (nuevo) partes.push(mat ? `incluye matrícula S/ ${mat}` : "matrícula S/ 0");
+  x.precio.insertAdjacentHTML("afterend", `<p class="cy-tienda">${total < regular ? `<b>Ahorras S/ ${regular - total}</b> <s>S/ ${regular}</s><br>` : ""}${partes.join(" · ")}</p>`);
+  if (x.meta) x.meta.textContent = `Vigencia: ${meses} meses desde tu primera clase (máximo 31 de marzo)`;
+  x.a.href = `${COMPRAR}pack-${meses}-${x.slug}${nuevo ? "?primera=1" : ""}`;
+}
 function pintarTienda() {
+  document.querySelectorAll(".af-meses button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.meses) === meses)));
+  document.querySelectorAll(".af-meses-nota").forEach((p) => { p.hidden = meses < 2; });
+  document.querySelectorAll(".af-card.es-suelta").forEach((c) => { c.hidden = meses !== 0; });
   tarjetas.forEach((x) => {
+    x.card.hidden = meses === 0;
     x.card.querySelector(".cy-tienda")?.remove();
     x.precio.innerHTML = x.original;
+    x.a.href = COMPRAR + x.slug;
+    if (x.meta) x.meta.innerHTML = x.metaOriginal;
+    if (meses > 1) return pintarPack(x);
     if (modo === "estudiante") {
       if (!enCyber || !x.dcto) return;
       x.precio.innerHTML = `S/ ${x.monto - x.dcto}<s class="cy-tach">S/ ${x.monto}</s>`;
@@ -292,8 +324,21 @@ function pintarTienda() {
 if (tarjetas.length) {
   const primero = document.querySelector(".af-grupo");
   primero.insertAdjacentHTML("beforebegin", htmlModo());
+  new Set(tarjetas.map((x) => x.card.closest(".af-grid"))).forEach((g) => g.insertAdjacentHTML("beforebegin",
+    `<div class="af-meses"><div role="group" aria-label="¿Cuánto quieres comprar?">${MESES.map((m) => `<button type="button" data-meses="${m}">${m ? `${m} ${m === 1 ? "mes" : "meses"}` : "1 clase"}</button>`).join("")}</div>
+    <p class="af-meses-nota" hidden>${PACK_PROMO ? "🔥 <b>Preventa hasta el domingo 3 de enero</b> · " : ""}Pago completo por adelantado</p></div>`));
   pintarTienda();
 }
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".af-meses [data-meses]");
+  if (!b) return;
+  // los botones se repiten en cada curso: lo tocado no se mueve de su sitio aunque cambie lo de arriba
+  const y = b.getBoundingClientRect().top;
+  meses = Number(b.dataset.meses);
+  pintarTienda();
+  scrollBy({ top: b.getBoundingClientRect().top - y, behavior: "instant" });
+});
 
 document.addEventListener("click", (e) => {
   const b = e.target.closest(".modo [data-modo]");
@@ -359,7 +404,7 @@ const filtroEdad = document.querySelector("[data-edad]");
 if (filtroEdad) {
   const ACRO = ["verano.html#acro", "Acrodance", "Nuevo · acrobacia y baile"];
   const BASE = ["verano.html#base", "Base Atleta", "Nuevo · fuerza y movilidad"];
-  const COMUNES = [["verano.html#v-precios", "☀️ Packs de verano", "2 o 3 meses, pago adelantado"], ["#1a1", "Clases 1:1", "Solo tú con tu entrenadora"], ["#suelta", "Clase suelta", "Una clase, cuando puedas"]];
+  const COMUNES = [["#1a1", "Clases 1:1", "Solo tú con tu entrenadora"]];
   const cursos = {
     teens: [["#teens", "Acroflex Teens", "Acrobacias desde cero"], ACRO, BASE, ...COMUNES],
     adultos: [["#adultos", "Acroflex Jóvenes y Adultos", "Acrobacias desde cero"], ["#flexipower", "FlexiPower", "Flexibilidad y fuerza · desde 15 años"], ACRO, BASE, ...COMUNES],
