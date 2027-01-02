@@ -462,6 +462,14 @@ button.hora.int:hover{background:#ffe6cf;box-shadow:0 0 0 2px var(--orange)}
 .af-meses button{font:inherit;font-weight:800;min-height:44px;padding:8px 20px;border:0;border-radius:999px;background:none;color:#4a5178;cursor:pointer}
 .af-meses button[aria-pressed="true"]{background:#070b33;color:#fff}
 .af-page .af-meses-nota{margin:10px 0 0;font-size:.95rem;color:#0a0f3d}
+.af-meses button small{display:block;margin-top:1px;font-size:.72rem;line-height:1.1;font-weight:700;color:#2a33ff}
+.af-meses button[aria-pressed="true"] small{color:#ffc42e}
+.precios .af-meses{margin:0 0 30px}
+.precios .af-meses-nota{margin:10px 0 0;font-size:.95rem;color:#0a0f3d}
+.precios .modo{margin-bottom:14px}
+.planes:not(:has(>:nth-child(4))){grid-template-columns:repeat(3,1fr)}
+@media(max-width:1000px){.planes:not(:has(>:nth-child(4))){grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.planes:not(:has(>:nth-child(4))){grid-template-columns:1fr}}
 @media(max-width:700px){.af-meses>div{display:flex}.af-meses button{flex:1;padding:8px 6px}}
 .v-precios p.v-suelta{padding:14px 16px}
 .sec:has(.aprende-fotos)+.sec{padding-top:0}

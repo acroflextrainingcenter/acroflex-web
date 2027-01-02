@@ -76,7 +76,7 @@ const PRECIOS = {
       { slug: "acroflex-12", n: 12, precio: 470, freq: "3 veces por semana" },
     ],
     suelta: { slug: "clase-suelta-acroflex", precio: 55 },
-    extra: { titulo: "Intensivo de domingo", texto: "4 clases de 2 horas por S/ 260 · o 1 clase por S/ 70", slug: "acroflex-intensivo-4", slug2: "clase-suelta-acroflex-intensivo" },
+    extra: { titulo: "Intensivo de domingo", dura: "2 horas", precio: 260, suelta: 70, slug: "acroflex-intensivo-4", slug2: "clase-suelta-acroflex-intensivo" },
   },
   flexipower: {
     planes: [
@@ -85,7 +85,7 @@ const PRECIOS = {
       { slug: "flexipower-12", n: 12, precio: 420, freq: "3 veces por semana" },
     ],
     suelta: { slug: "clase-suelta-flexipower", precio: 45 },
-    extra: { titulo: "Intensivo de sábado", texto: "4 clases intensivas de 1 h 25 min por S/ 250 · o 1 clase por S/ 65", slug: "flexipower-intensivo-4", slug2: "clase-suelta-flexipower-intensivo" },
+    extra: { titulo: "Intensivo de sábado", dura: "1 h 25 min", precio: 250, suelta: 65, slug: "flexipower-intensivo-4", slug2: "clase-suelta-flexipower-intensivo" },
   },
   teens: {
     planes: [
@@ -118,6 +118,32 @@ function htmlModo() {
   return `<div class="modo" role="group" aria-label="¿Ya entrenas en Acroflex?">${b("nuevo", "Es mi primera vez")}${b("estudiante", "Ya soy estudiante")}</div>`;
 }
 
+// Packs de verano: son precios de cada curso, no un curso más (Camila, 1-ene-2027). Mismas reglas que verano.html y el sistema de compra.
+const antesDe = (f) => Date.now() <= Date.parse(f + "T23:59:59-05:00");
+const PACK_PROMO = antesDe("2027-01-03");
+// 0 = clase suelta
+const MESES = [0, 1].concat(antesDe("2027-02-28") ? 2 : [], antesDe("2027-01-31") ? 3 : []);
+let meses = 1;
+function dctoPack(n) {
+  if (!PACK_PROMO) return 0;
+  const tres = meses === 3;
+  if (modo === "nuevo") return n === 4 ? (tres ? 10 : 0) : tres ? 20 : 10;
+  return n === 4 ? (tres ? 40 : 20) : tres ? 60 : 40;
+}
+// total y ahorro de un pack (n = clases al mes)
+function packDe(monto, n) {
+  const nuevo = modo === "nuevo";
+  const mat = nuevo && !PACK_PROMO ? MATRICULA : 0;
+  const total = monto * meses - dctoPack(n) + mat;
+  const regular = monto * meses + (nuevo ? MATRICULA : 0);
+  return { total, regular, ahorro: regular - total, mat: !nuevo ? "" : mat ? `incluye matrícula S/ ${mat}` : "matrícula S/ 0" };
+}
+const urlPack = (slug) => `${COMPRAR}pack-${meses}-${slug}${modo === "nuevo" ? "?primera=1" : ""}`;
+function htmlMeses() {
+  return `<div class="af-meses"><div role="group" aria-label="¿Cuánto quieres comprar?">${MESES.map((m) => `<button type="button" data-meses="${m}" aria-pressed="${m === meses}">${m ? `${m} ${m === 1 ? "mes" : "meses"}` : "1 clase"}${m > 1 ? "<small>Pack verano</small>" : ""}</button>`).join("")}</div>
+    <p class="af-meses-nota"${meses < 2 ? " hidden" : ""}>${PACK_PROMO ? "🔥 <b>Preventa hasta el domingo 3 de enero</b> · " : ""}Pago completo por adelantado</p></div>`;
+}
+
 function soles(n) { return "S/ " + (Number.isInteger(n) ? n : n.toFixed(2)); }
 
 function htmlHorario(curso) {
@@ -131,45 +157,56 @@ function htmlHorario(curso) {
   return `${AVISO_MESES}<p class="horario-info">${h.info}</p><div class="semana">${dias}</div>`;
 }
 
-function htmlPrecios(curso) {
-  const p = PRECIOS[curso];
-  const planes = p.planes.map((pl) => `
-    <div class="plan${pl.top ? " top-pick" : ""}">
-      ${pl.top ? '<span class="tag">El más elegido</span>' : ""}
-      <h3>${pl.n} clases</h3>
-      <div class="freq">${pl.freq}</div>
-      ${enCyber && modo === "estudiante"
-        ? `<div class="precio"><small>S/</small>${pl.precio - dctoCyber(pl.n)}<s class="cy-tach">S/ ${pl.precio}</s></div>
+// Un solo selector (1 clase · 1 mes · 2 · 3 meses) cambia las mismas tarjetas: así los packs de verano no suman más información.
+function precioPlan(pl) {
+  if (meses > 1) {
+    const p = packDe(pl.precio, pl.n);
+    return `<div class="precio"><small>S/</small>${p.total}</div>
+      <p class="cy-nuevo">total por ${meses} meses${p.mat ? ` · ${p.mat}` : ""}</p>
+      ${p.ahorro > 0 ? `<span class="xclase">Ahorras S/ ${p.ahorro} <s>S/ ${p.regular}</s></span>` : ""}`;
+  }
+  if (modo === "estudiante") return enCyber
+    ? `<div class="precio"><small>S/</small>${pl.precio - dctoCyber(pl.n)}<s class="cy-tach">S/ ${pl.precio}</s></div>
       <span class="cy-eti">🔥 Precio Cyber para estudiantes</span>`
-        : modo === "nuevo"
-        ? (enCyber
-          ? `<div class="precio"><small>S/</small>${pl.precio}<s class="cy-tach">S/ ${pl.precio + MATRICULA}</s></div>
+    : `<div class="precio"><small>S/</small>${pl.precio}</div>
+      <span class="xclase">${soles(Math.round(pl.precio / pl.n * 100) / 100)} por clase</span>`;
+  return enCyber
+    ? `<div class="precio"><small>S/</small>${pl.precio}<s class="cy-tach">S/ ${pl.precio + MATRICULA}</s></div>
       <span class="cy-eti">🔥 Matrícula gratis (antes S/ ${MATRICULA})</span>`
-          : `<div class="precio"><small>S/</small>${pl.precio + MATRICULA}</div>
-      <p class="cy-nuevo">S/ ${pl.precio} + matrícula S/ ${MATRICULA} (solo la primera vez)</p>`)
-        : `<div class="precio"><small>S/</small>${pl.precio}</div>
-      <span class="xclase">${soles(Math.round(pl.precio / pl.n * 100) / 100)} por clase</span>`}
-      <ul><li>Eliges tus horarios</li><li>1 mes desde tu 1.ª clase</li></ul>
-      <a class="btn btn-orange" href="${COMPRAR + pl.slug}">Comprar</a>
-    </div>`).join("");
-  const suelta = `
+    : `<div class="precio"><small>S/</small>${pl.precio + MATRICULA}</div>
+      <p class="cy-nuevo">S/ ${pl.precio} + matrícula S/ ${MATRICULA} (solo la primera vez)</p>`;
+}
+function htmlSuelta(titulo, sub, precio, slug) {
+  return `
     <div class="plan suelta">
-      <h3>Clase suelta</h3>
-      <div class="freq">Para empezar o venir cuando puedas</div>
-      <div class="precio"><small>S/</small>${p.suelta.precio}</div>
+      <h3>${titulo}</h3>
+      <div class="freq">${sub}</div>
+      <div class="precio"><small>S/</small>${precio}</div>
       <span class="xclase" style="background:rgba(255,255,255,.12);color:#fff">Sin matrícula</span>
-      <ul><li>1 clase grupal</li><li>15 días desde tu compra</li></ul>
-      <a class="btn" href="${COMPRAR + p.suelta.slug}">Comprar</a>
+      <ul><li>15 días para usarla, desde tu compra</li></ul>
+      <a class="btn" href="${COMPRAR + slug}">Comprar</a>
     </div>`;
-  const extra = p.extra
-    ? `<div class="extra-row"><div class="extra" style="grid-column:1/-1"><div><b>${p.extra.titulo}</b><span>${p.extra.texto}${enCyber && modo === "estudiante" ? " · 🔥 estudiantes: −S/ 15 en el paquete" : ""}</span></div><span style="display:flex;gap:16px;flex-wrap:wrap"><a href="${COMPRAR + p.extra.slug}">Comprar paquete →</a>${p.extra.slug2 ? `<a href="${COMPRAR + p.extra.slug2}">Comprar 1 clase →</a>` : ""}</span></div></div>`
-    : "";
+}
+function htmlPrecios(curso) {
+  const p = PRECIOS[curso], x = p.extra;
   const cyber = enCyber
     ? `<div class="cy-aviso"><b>🔥 Cyber Wow · hasta el ${CYBER.finTexto}</b><span>${modo === "nuevo"
       ? "Tu matrícula <s>S/ 50</s> <b>S/ 0</b> en cualquier paquete."
       : "−S/ 15 en 4 clases y −S/ 25 en 8 o 12."} Se aplica solo al pagar.</span></div>`
     : "";
-  return `${htmlModo()}${cyber}<div class="planes">${planes + suelta}</div>${extra}`;
+  const arriba = htmlModo() + cyber + htmlMeses();
+  if (meses === 0) return `${arriba}<div class="planes">${htmlSuelta("Clase suelta", "Para empezar o venir cuando puedas", p.suelta.precio, p.suelta.slug)}${x ? htmlSuelta(x.titulo, `1 clase de ${x.dura}`, x.suelta, x.slug2) : ""}</div>`;
+  const plan = (pl) => `
+    <div class="plan${pl.top ? " top-pick" : ""}">
+      ${pl.top ? '<span class="tag">El más elegido</span>' : ""}
+      <h3>${pl.titulo || `${pl.n} clases${meses > 1 ? " al mes" : ""}`}</h3>
+      <div class="freq">${pl.freq}</div>
+      ${precioPlan(pl)}
+      <ul><li>${meses > 1 ? `${pl.n * meses} clases en total` : "Eliges tus horarios"}</li><li>${meses > 1 ? `${meses} meses desde tu 1.ª clase (máximo 31 de marzo)` : "1 mes desde tu 1.ª clase"}</li></ul>
+      <a class="btn btn-orange" href="${meses > 1 ? urlPack(pl.slug) : COMPRAR + pl.slug}">Comprar</a>
+    </div>`;
+  const planes = x ? p.planes.concat({ titulo: x.titulo, slug: x.slug, n: 4, precio: x.precio, freq: `4 clases al mes de ${x.dura}` }) : p.planes;
+  return `${arriba}<div class="planes">${planes.map(plan).join("")}</div>`;
 }
 
 // minutos desde las 0:00 de "8:30 pm"
@@ -273,29 +310,13 @@ const tarjetas = [...document.querySelectorAll(".af-card")].map((card) => {
   const meta = card.querySelector(".af-meta");
   return { card, precio, a, slug, n: Number(m[1]), meta, metaOriginal: meta ? meta.innerHTML : "", original: precio.innerHTML, monto: Number(precio.textContent.replace(/[^0-9]/g, "")), dcto: dctoCyber(Number(m[1])) };
 }).filter(Boolean);
-// Packs de verano: son precios de cada curso, no un curso más (Camila, 1-ene-2027). Mismas reglas que verano.html y el sistema de compra.
-const antesDe = (f) => Date.now() <= Date.parse(f + "T23:59:59-05:00");
-const PACK_PROMO = antesDe("2027-01-03");
-// 0 = clase suelta
-const MESES = [0, 1].concat(antesDe("2027-02-28") ? 2 : [], antesDe("2027-01-31") ? 3 : []);
-let meses = 1;
-function dctoPack(n) {
-  if (!PACK_PROMO) return 0;
-  const tres = meses === 3;
-  if (modo === "nuevo") return n === 4 ? (tres ? 10 : 0) : tres ? 20 : 10;
-  return n === 4 ? (tres ? 40 : 20) : tres ? 60 : 40;
-}
 function pintarPack(x) {
-  const nuevo = modo === "nuevo";
-  const mat = nuevo && !PACK_PROMO ? MATRICULA : 0;
-  const total = x.monto * meses - dctoPack(x.n) + mat;
-  const regular = x.monto * meses + (nuevo ? MATRICULA : 0);
-  x.precio.innerHTML = `S/ ${total}<small>total por ${meses} meses</small>`;
-  const partes = [`${x.n * meses} clases en total`];
-  if (nuevo) partes.push(mat ? `incluye matrícula S/ ${mat}` : "matrícula S/ 0");
-  x.precio.insertAdjacentHTML("afterend", `<p class="cy-tienda">${total < regular ? `<b>Ahorras S/ ${regular - total}</b> <s>S/ ${regular}</s><br>` : ""}${partes.join(" · ")}</p>`);
+  const p = packDe(x.monto, x.n);
+  x.precio.innerHTML = `S/ ${p.total}<small>total por ${meses} meses</small>`;
+  const partes = [`${x.n * meses} clases en total`].concat(p.mat || []);
+  x.precio.insertAdjacentHTML("afterend", `<p class="cy-tienda">${p.ahorro > 0 ? `<b>Ahorras S/ ${p.ahorro}</b> <s>S/ ${p.regular}</s><br>` : ""}${partes.join(" · ")}</p>`);
   if (x.meta) x.meta.textContent = `Vigencia: ${meses} meses desde tu primera clase (máximo 31 de marzo)`;
-  x.a.href = `${COMPRAR}pack-${meses}-${x.slug}${nuevo ? "?primera=1" : ""}`;
+  x.a.href = urlPack(x.slug);
 }
 function pintarTienda() {
   document.querySelectorAll(".af-meses button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.meses) === meses)));
@@ -325,8 +346,7 @@ if (tarjetas.length) {
   const primero = document.querySelector(".af-grupo");
   primero.insertAdjacentHTML("beforebegin", htmlModo());
   new Set(tarjetas.map((x) => x.card.closest(".af-grid"))).forEach((g) => g.insertAdjacentHTML("beforebegin",
-    `<div class="af-meses"><div role="group" aria-label="¿Cuánto quieres comprar?">${MESES.map((m) => `<button type="button" data-meses="${m}">${m ? `${m} ${m === 1 ? "mes" : "meses"}` : "1 clase"}</button>`).join("")}</div>
-    <p class="af-meses-nota" hidden>${PACK_PROMO ? "🔥 <b>Preventa hasta el domingo 3 de enero</b> · " : ""}Pago completo por adelantado</p></div>`));
+    htmlMeses()));
   pintarTienda();
 }
 
@@ -336,8 +356,12 @@ document.addEventListener("click", (e) => {
   // los botones se repiten en cada curso: lo tocado no se mueve de su sitio aunque cambie lo de arriba
   const y = b.getBoundingClientRect().top;
   meses = Number(b.dataset.meses);
+  const bloque = b.closest('[data-bloque="precio"]');
+  document.querySelectorAll('[data-bloque="precio"]').forEach((el) => el.repintar());
   pintarTienda();
-  scrollBy({ top: b.getBoundingClientRect().top - y, behavior: "instant" });
+  const nuevo = bloque ? bloque.querySelector(`[data-meses="${meses}"]`) : b; // en la página del curso el bloque se vuelve a dibujar
+  if (bloque) nuevo.focus({ preventScroll: true });
+  scrollBy({ top: nuevo.getBoundingClientRect().top - y, behavior: "instant" });
 });
 
 document.addEventListener("click", (e) => {
