@@ -464,6 +464,7 @@ button.hora.int:hover{background:#ffe6cf;box-shadow:0 0 0 2px var(--orange)}
 .af-page .af-meses-nota{margin:10px 0 0;font-size:.95rem;color:#0a0f3d}
 @media(max-width:700px){.af-meses>div{display:flex}.af-meses button{flex:1;padding:8px 6px}}
 .v-precios p.v-suelta{padding:14px 16px}
+.sec:has(.aprende-fotos)+.sec{padding-top:0}
 .af-page .af-card[hidden]{display:none}
 .af-page .cy-tienda{background:#fff6dc}
 .af-page .cy-tienda s{color:#5f6589}
