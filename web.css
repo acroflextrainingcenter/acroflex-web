@@ -20,8 +20,8 @@ a{color:inherit}
 .sec-head p{margin:0;color:var(--muted);font-size:1.08rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Barlow','Barlow prov',system-ui,sans-serif;font-weight:800;font-size:1.02rem;text-decoration:none;border-radius:999px;padding:15px 26px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
 .btn:hover{transform:translateY(-2px)}
-.btn-orange{background:var(--orange);color:#fff;box-shadow:0 10px 28px rgba(255,122,26,.38)}
-.btn-orange:hover{background:var(--orange2)}
+.btn-orange{background:var(--cta);color:var(--cta-t);box-shadow:0 10px 28px color-mix(in srgb,var(--cta) 34%,transparent)}
+.btn-orange:hover{filter:brightness(1.07)}
 .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
 .btn-ghost:hover{background:rgba(255,255,255,.18)}
 .btn-dark{background:var(--navy);color:#fff}
@@ -114,7 +114,7 @@ a{color:inherit}
 .dia{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 12px;min-height:150px}
 .dia.hoy{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,122,26,.16)}
 .dia h4{margin:0 0 10px;font-size:.95rem;font-weight:800;display:flex;justify-content:space-between;align-items:center}
-.dia h4 small{font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--orange);padding:2px 7px;border-radius:999px}
+.dia h4 small{font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--cta);padding:2px 7px;border-radius:999px}
 .hora{display:block;background:var(--wash);border-radius:11px;padding:8px 10px;margin-bottom:7px;font-weight:700;font-size:.92rem;line-height:1.2}
 .hora small{display:block;font-weight:500;color:var(--muted);font-size:.76rem;margin-top:2px}
 .hora.int{background:#fff3e8}
@@ -529,7 +529,7 @@ button.hora.int:hover{background:#ffe6cf;box-shadow:0 0 0 2px var(--orange)}
 /* Tienda (tienda.html): productos que vienen del panel */
 .tienda-pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}
 .tienda-pasos div{display:flex;gap:12px;align-items:center;background:var(--wash);border-radius:16px;padding:14px 16px;font-weight:600;color:var(--ink)}
-.tienda-pasos b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:800}
+.tienda-pasos b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--cta);color:#fff;display:grid;place-items:center;font-weight:800}
 .tienda-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
 .tienda-card{background:#fff;border:1px solid #e3e6f3;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 18px rgba(11,18,80,.06)}
 .tienda-card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#f4f4f6}
@@ -650,12 +650,14 @@ main{overflow-x:clip}
 .v-curso[data-ir=base] img{object-position:64% 50%}
 
 /* ===== Auditoría UX 1-ene-2027: lectura, toque y teclado ===== */
-:root{--orange-txt:#b04400}
+/* color de los botones: se cambia solo aquí (fondo y letra) */
+:root{--orange-txt:#b04400;--cta:#ff7a1a;--cta-t:#070b33}
 /* texto azul marino sobre naranja (blanco daba 2.6 a 1; el mínimo es 4.5 a 1) */
-.btn-orange,.af-page .btn-orange,.v-sello.o,.v-nuevo,.v-curso .v-nuevo,.v-t i,a.v-comprar,.dia h4 small,.tienda-pasos b,.nota b[style*="--orange"]{color:var(--navy)!important}
-.af-comprar{color:#070b33!important;background:#ff7a1a}
-.v-nuevo[style*="3b5bdb"]{color:#fff!important}
-.cierre .btn-orange{color:var(--navy)!important}
+.btn-orange,.af-page .btn-orange,.v-sello.o,.v-nuevo,.v-curso .v-nuevo,.v-t i,a.v-comprar,.dia h4 small,.tienda-pasos b{color:var(--cta-t)!important}
+.nota b[style*="--orange"]{background:var(--cta)!important;color:var(--cta-t)!important}
+.af-comprar,.af-comprar:hover{color:var(--cta-t)!important;background:var(--cta)}
+.v-nuevo[style*="3b5bdb"]{background:#3b5bdb!important;color:#fff!important}
+.cierre .btn-orange{background:#fff!important;color:var(--navy)!important}
 /* naranja más oscuro cuando es letra sobre fondo claro */
 .kicker,.etapa small,.clase-paso small{color:var(--orange-txt)}
 .hero .kicker,.ver .kicker,.v-hero .kicker,.seguro .kicker,.cierre .kicker{color:var(--orange2)}
@@ -677,9 +679,39 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 /* letra provisional con el mismo ancho: el texto no salta mientras carga la fuente */
 @font-face{font-family:'Barlow prov';src:local('Arial'),local('Roboto');size-adjust:94%;ascent-override:106%;descent-override:21%;line-gap-override:0%}
 .solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.top-pick>.btn-orange.btn{color:#fff!important}
+.plan.top-pick>.btn-orange.btn{background:var(--pick,var(--blue))!important;color:#fff!important}
+.plan.suelta>.btn-orange.btn{background:#fff!important;color:var(--navy)!important}
 .suelta .precio small{color:#c9cef5}
 table.v-tabla td small s{color:#666c92}
 .camino a,.v-aviso a,.reglas a{display:inline-flex;align-items:center;min-height:24px}
 .extra a{display:inline-flex;align-items:center;min-height:44px}
 .v-otros{min-height:46px}
+/* precio especial de lanzamiento: Acrodance y Base Atleta */
+.v-especial{display:grid;gap:2px;background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.v-especial span{font-weight:800;font-size:.9rem;color:#ffe27a}
+.v-especial b{font-family:'Anton','Barlow prov',sans-serif;font-weight:400;font-size:1.9rem;line-height:1.2}
+.v-especial s{color:#b9bfe6;font-size:1.3rem;margin:0 4px}
+.v-especial em{font-style:normal;font-weight:700}
+.v-mat0{font-style:normal;font-weight:800;font-size:.84rem;color:#0b6b46;background:#e5f7ef;border-radius:8px;padding:4px 9px;margin-top:6px;align-self:flex-start}
+.curso .mat0{align-self:flex-start;background:#ffe27a;color:var(--navy);border-radius:999px;padding:6px 14px;font-size:.9rem;margin:0 0 14px}
+.curso .mat0[hidden]{display:none}
+
+/* precios: primero se ve cuántas clases son; los "Comprar" van en la misma línea */
+.v-tabla td:first-child strong{display:block;font-family:'Anton','Barlow prov',sans-serif;font-weight:400;font-size:1.9rem;line-height:1.1;color:var(--navy)}
+.v-tabla td[data-l]{position:relative;padding-bottom:68px}
+.v-tabla td[data-l] .v-comprar{position:absolute;left:10px;bottom:12px;margin:0}
+.v-aviso{background:color-mix(in srgb,var(--orange) 9%,#fff);border-color:color-mix(in srgb,var(--orange) 34%,#fff)}
+.plan h3{font-family:'Anton','Barlow prov',sans-serif;font-weight:400;font-size:1.9rem;line-height:1.15}
+@media(max-width:600px){
+  main .v-precios{padding:0;border:0;background:none;overflow:visible}
+  main .v-tabla,main .v-tabla tbody{display:block;width:100%}
+  main .v-tabla tr{box-sizing:border-box;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 12px 14px;margin:0 0 16px;overflow:hidden}
+  main .v-tabla td:first-child{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--navy);margin:0 -12px 14px;padding:12px 16px}
+  main .v-tabla td:first-child strong{color:#fff;font-size:1.75rem}
+  main .v-tabla td:first-child small{color:#d5daff;font-size:.9rem}
+  main .v-tabla td[data-l]{padding-bottom:54px;min-width:0}
+  main .v-tabla td[data-l] .v-comprar{left:0;right:0;font-size:.86rem;bottom:0;justify-content:center;padding-left:6px;padding-right:6px}
+  main .v-tabla td[data-l]::before{font-size:.75rem}
+  .v-tabla.dos td[data-l]::before{display:flex;align-items:flex-end;min-height:2.5em;line-height:1.2}
+}
+@media(max-width:600px){main .v-precios>p{padding:0 4px}main .v-tabla td b{font-size:1.45rem}main .v-tabla td s{margin-left:0}}
