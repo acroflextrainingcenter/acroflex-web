@@ -75,7 +75,7 @@ const PRECIOS = {
       { slug: "acroflex-8", n: 8, precio: 330, freq: "2 veces por semana", top: true },
       { slug: "acroflex-12", n: 12, precio: 470, freq: "3 veces por semana" },
     ],
-    suelta: { slug: "clase-suelta-acroflex", precio: 55 },
+    suelta: { slug: "clase-suelta-acroflex", precio: 55, dura: "1 h 25 min" },
     extra: { titulo: "Intensivo de domingo", dura: "2 horas", precio: 260, suelta: 70, slug: "acroflex-intensivo-4", slug2: "clase-suelta-acroflex-intensivo" },
   },
   flexipower: {
@@ -84,7 +84,7 @@ const PRECIOS = {
       { slug: "flexipower-8", n: 8, precio: 290, freq: "2 veces por semana", top: true },
       { slug: "flexipower-12", n: 12, precio: 420, freq: "3 veces por semana" },
     ],
-    suelta: { slug: "clase-suelta-flexipower", precio: 45 },
+    suelta: { slug: "clase-suelta-flexipower", precio: 45, dura: "55 min" },
     extra: { titulo: "Intensivo de sábado", dura: "1 h 25 min", precio: 250, suelta: 65, slug: "flexipower-intensivo-4", slug2: "clase-suelta-flexipower-intensivo" },
   },
   teens: {
@@ -93,7 +93,7 @@ const PRECIOS = {
       { slug: "teens-8", n: 8, precio: 330, freq: "2 veces por semana", top: true },
       { slug: "teens-12", n: 12, precio: 470, freq: "3 veces por semana" },
     ],
-    suelta: { slug: "clase-suelta-teens", precio: 55 },
+    suelta: { slug: "clase-suelta-teens", precio: 55, dura: "1 h 25 min" },
   },
 };
 
@@ -195,7 +195,7 @@ function htmlPrecios(curso) {
       : "−S/ 15 en 4 clases y −S/ 25 en 8 o 12."} Se aplica solo al pagar.</span></div>`
     : "";
   const arriba = htmlModo() + cyber + htmlMeses();
-  if (meses === 0) return `${arriba}<div class="planes">${htmlSuelta("Clase suelta", "Para empezar o venir cuando puedas", p.suelta.precio, p.suelta.slug)}${x ? htmlSuelta(x.titulo, `1 clase de ${x.dura}`, x.suelta, x.slug2) : ""}</div>`;
+  if (meses === 0) return `${arriba}<div class="planes">${htmlSuelta("Clase suelta", `⏱ 1 clase de <b>${p.suelta.dura}</b>`, p.suelta.precio, p.suelta.slug)}${x ? htmlSuelta(x.titulo, `⏱ 1 clase de <b>${x.dura}</b>`, x.suelta, x.slug2) : ""}</div>`;
   const plan = (pl) => `
     <div class="plan${pl.top ? " top-pick" : ""}">
       ${pl.top ? '<span class="tag">El más elegido</span>' : ""}

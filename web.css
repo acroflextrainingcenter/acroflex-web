@@ -799,3 +799,4 @@ table.v-tabla td small s{color:#666c92}
   .h-pasos u{background:#ffc42e}
 }
 @media print{.h-foto{break-inside:avoid}}
+.plan.suelta .freq b{color:#fff}
