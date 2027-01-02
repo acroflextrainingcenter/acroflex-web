@@ -800,3 +800,21 @@ table.v-tabla td small s{color:#666c92}
 }
 @media print{.h-foto{break-inside:avoid}}
 .plan.suelta .freq b{color:#fff}
+
+/* Horarios: sólidos, para que se vean disponibles y se note que se tocan (Camila, 1-ene-2027) */
+button.hora{position:relative;background:#2a33ff;color:#fff;padding:10px 26px 10px 13px;min-height:52px;font-size:1.06rem;font-weight:800;border-radius:13px;box-shadow:0 5px 14px rgba(42,51,255,.24);transition:transform .15s,background .15s,box-shadow .15s}
+button.hora::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;border:solid currentColor;border-width:2.5px 2.5px 0 0;transform:translateY(-50%) rotate(45deg)}
+button.hora small{color:#fff;font-size:.82rem;font-weight:600}
+button.hora small em{color:#fff;font-weight:800}
+button.hora.int{background:#ffc42e;color:#070b33;box-shadow:0 5px 14px rgba(242,171,0,.3)}
+button.hora.int small{color:#070b33}
+button.hora:hover,button.hora:focus-visible{background:#1a22d8;box-shadow:0 0 0 3px #fff,0 0 0 6px #2a33ff;transform:translateY(-2px)}
+button.hora.int:hover,button.hora.int:focus-visible{background:#ffb800;box-shadow:0 0 0 3px #fff,0 0 0 6px #070b33}
+button.hora:active{transform:scale(.97)}
+@media(max-width:960px){
+  .dia{display:block;padding:14px}
+  .dia h4{flex-direction:row;justify-content:flex-start;gap:10px;margin:0 0 10px;font-size:1.05rem}
+  .dia .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:9px}
+  button.hora{width:100%}
+  button.hora.int,button.hora:has(em){grid-column:span 2}
+}
