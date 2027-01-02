@@ -229,8 +229,7 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
     if (c.int) filas += fila(c.int.txt, "4 clases al mes", c.int.p, 4, c.int.slug);
     document.getElementById("v-tabla").innerHTML = '<table class="v-tabla' + (c.enero ? " dos" : "") + '"><thead><tr><th>' + esc(c.n) + "</th><th>1 mes</th>" + (HAY2 ? "<th>Pack 2 meses" + (c.enero ? "<small>enero y febrero</small>" : "") + "</th>" : "") + (HAY3 ? "<th>Pack 3 meses" + (c.enero ? "<small>enero a marzo</small>" : "") + "</th>" : "") + "</tr></thead><tbody>" + filas + "</tbody></table>" +
       '<p class="v-suelta"><span><b>Clase suelta: S/&nbsp;' + (c.p[0] === 170 ? 45 : 55) + "</b><small>1 clase · sin matrícula · úsala en 15 días</small></span>" +
-      // Acrodance y Base Atleta todavía no tienen su clase suelta en la página de compra
-      (c.nuevo ? '<a class="v-comprar" target="_blank" rel="noopener" href="https://wa.me/51993813336?text=' + encodeURIComponent("Hola Acroflex 🤸 Quiero una clase suelta de " + c.n + ". ¿Me ayudas?") + '">WhatsApp →</a>' : '<a class="v-comprar" href="' + COMPRAR + "clase-suelta-" + c.slug + '">Comprar →</a>') + "</p>" +
+      '<a class="v-comprar" href="' + COMPRAR + "clase-suelta-" + c.slug + '">Comprar →</a></p>' +
       '<p style="margin:14px 0 0;font-size:.92rem;color:var(--muted)">¿Dudas? <a target="_blank" rel="noopener" href="https://wa.me/51993813336?text=' + encodeURIComponent("Hola Acroflex 🤸 Quiero inscribirme en " + c.n + " de verano. ¿Me ayudas con el pack?") + '">Escríbenos por WhatsApp</a>.</p>';
     // en guiones y corto: la gente no lee párrafos (Camila, 1-ene-2027)
     var aviso = [];
