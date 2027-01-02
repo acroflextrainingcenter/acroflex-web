@@ -739,3 +739,49 @@ table.v-tabla td small s{color:#666c92}
   .v-tabla.dos td[data-l]::before{display:flex;align-items:flex-end;min-height:2.5em;line-height:1.2}
 }
 @media(max-width:600px){main .v-precios>p{padding:0 4px}main .v-tabla td b{font-size:1.45rem}main .v-tabla td s{margin-left:0}}
+
+/* Cada clase, paso a paso: historia con fotos */
+.clase-viva{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center}
+.h-foto{position:relative;overflow:hidden;border-radius:26px;background:#070b33;aspect-ratio:5/4;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.h-foto figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .6s}
+.h-foto figure.ve{opacity:1}
+.h-foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);-webkit-user-drag:none;pointer-events:none}
+.h-foto figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,51,.45),transparent 22%,transparent 42%,rgba(7,11,51,.92))}
+.h-foto figcaption{position:absolute;z-index:1;left:24px;right:84px;bottom:24px;color:#fff;display:grid}
+.h-foto figcaption i{font:400 4.6rem/1 'Anton',sans-serif;color:#ffc42e}
+.h-foto figcaption b{font:400 2.2rem/1.1 'Anton',sans-serif;text-transform:uppercase;margin-top:6px}
+.h-foto figcaption span{margin-top:8px;font-size:1.05rem;font-weight:600}
+.h-pausa{position:absolute;z-index:3;right:18px;bottom:20px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(7,11,51,.72);cursor:pointer}
+.h-pausa::before{content:"";position:absolute;inset:16px 17px;border:solid #fff;border-width:0 5px}
+.en-pausa .h-pausa::before{inset:15px 14px 15px 19px;border:0;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.h-pasos{display:grid;gap:10px;align-content:center}
+.h-pasos button{font:inherit;text-align:left;border:0;background:none;padding:12px 14px;border-radius:14px;cursor:pointer;color:#4a5178;display:grid;gap:4px;transition:background .3s,color .3s}
+.h-pasos button b{font-size:1.2rem}
+.h-pasos button[aria-pressed="true"]{background:#fff;color:#070b33;box-shadow:0 8px 24px rgba(13,20,86,.1)}
+.h-pasos em{display:block;height:5px;border-radius:9px;background:#d5daf5;overflow:hidden;margin-bottom:6px}
+.h-pasos u{display:block;height:100%;border-radius:9px;background:#2a33ff;transform:scaleX(0);transform-origin:left;text-decoration:none}
+.h-pasos .hecho u{transform:none}
+.h-pasos [aria-pressed="true"] u{animation:h-barra 4.5s linear forwards paused}
+.corre .h-pasos [aria-pressed="true"] u{animation-play-state:running}
+@keyframes h-barra{to{transform:none}}
+@keyframes h-zoom{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+@keyframes h-sube{from{opacity:0;transform:translateY(26px)}}
+@keyframes h-salta{0%{opacity:0;transform:scale(.3) rotate(-14deg)}70%{transform:scale(1.14)}}
+@media(prefers-reduced-motion:no-preference){
+  .h-foto .ve img{animation:h-zoom 5.4s ease-out both}
+  .h-foto .ve i{animation:h-salta .55s both;transform-origin:left bottom}
+  .h-foto .ve b{animation:h-sube .5s .12s both}
+  .h-foto .ve span{animation:h-sube .5s .24s both}
+  .en-pausa .ve img{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){.h-pasos [aria-pressed="true"] u{animation:none;transform:none}.h-foto figure{transition:none}}
+@media(max-width:860px){
+  .clase-viva{display:block}
+  .h-foto{aspect-ratio:4/5;max-height:74vh;width:100%}
+  .h-pasos{position:absolute;z-index:2;top:4px;left:14px;right:14px;grid-template-columns:repeat(4,1fr);gap:0}
+  .h-pasos button,.h-pasos button[aria-pressed="true"]{min-height:44px;padding:0 4px;background:none;box-shadow:none;align-content:center}
+  .h-pasos button b,.h-pasos button span{display:none}
+  .h-pasos em{margin:0;background:rgba(255,255,255,.42)}
+  .h-pasos u{background:#ffc42e}
+}
+@media print{.h-foto{break-inside:avoid}}

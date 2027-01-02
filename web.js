@@ -461,6 +461,50 @@ if (filtroEdad) {
   volver.addEventListener("click", () => { pintar(); irA(edad === "todo" ? filtroEdad : lista); });
 }
 
+// "Cada clase, paso a paso": foto grande que avanza sola, como las historias (Camila, 1-ene-2027).
+// Sin JS quedan las cuatro tarjetas de siempre. La barra marca el tiempo: al terminar su animación, pasa al siguiente paso.
+document.querySelectorAll(".clase-pasos").forEach((caja) => {
+  const pasos = [...caja.querySelectorAll(".clase-paso")].map((p) => ({ foto: p.dataset.foto, t: p.querySelector("b").textContent, d: p.querySelector("span").textContent }));
+  if (pasos.some((p) => !p.foto)) return;
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  caja.className = "clase-viva";
+  caja.innerHTML = `<div class="h-foto">${pasos.map((p, i) => `<figure><img src="${p.foto}" alt="" loading="lazy" decoding="async" /><figcaption><i aria-hidden="true">${i + 1}</i><b>${p.t}</b><span>${p.d}</span></figcaption></figure>`).join("")}
+    ${quieto ? "" : '<button type="button" class="h-pausa" aria-label="Pausar"></button>'}</div>
+    <div class="h-pasos" role="group" aria-label="Pasos de la clase">${pasos.map((p, i) => `<button type="button" aria-label="Paso ${i + 1}: ${p.t}"><em><u></u></em><b>${i + 1}. ${p.t}</b><span>${p.d}</span></button>`).join("")}</div>`;
+  const fotos = [...caja.querySelectorAll("figure")], botones = [...caja.querySelectorAll(".h-pasos button")];
+  let actual = -1, pausa = quieto;
+  const ir = (n) => {
+    actual = (n + pasos.length) % pasos.length;
+    fotos.forEach((f, i) => { f.classList.toggle("ve", i === actual); f.setAttribute("aria-hidden", i !== actual); });
+    botones.forEach((b, i) => {
+      b.setAttribute("aria-pressed", i === actual);
+      b.classList.toggle("hecho", i < actual);
+      if (i === actual) { const u = b.querySelector("u"); u.style.animation = "none"; void u.offsetWidth; u.style.animation = ""; }
+    });
+  };
+  const corre = (ve) => caja.classList.toggle("corre", ve && !pausa);
+  let aLaVista = false;
+  botones.forEach((b, i) => { b.addEventListener("click", () => ir(i)); b.addEventListener("animationend", () => ir(i + 1)); });
+  caja.querySelector(".h-pausa")?.addEventListener("click", (e) => {
+    pausa = !pausa;
+    caja.classList.toggle("en-pausa", pausa);
+    e.currentTarget.setAttribute("aria-label", pausa ? "Continuar" : "Pausar");
+    corre(aLaVista);
+  });
+  // tocar la foto pasa al siguiente; deslizar, al anterior o al siguiente
+  const marco = caja.querySelector(".h-foto");
+  let x0 = null;
+  marco.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+  marco.addEventListener("pointerup", (e) => {
+    if (x0 === null || e.target.closest("button")) return;
+    ir(actual + (e.clientX - x0 > 40 ? -1 : 1));
+    x0 = null;
+  });
+  marco.addEventListener("pointercancel", () => { x0 = null; });
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { aLaVista = e.isIntersecting; corre(aLaVista); }, { threshold: 0.35 }).observe(marco);
+  ir(0);
+});
+
 // links con ancla a un curso (paquetes.html#teens, #horario-teens): los horarios se arman con JS y mueven la página,
 // así que se vuelve a ubicar la sección sin animación (al cargar y otra vez cuando terminan de cargar las fotos)
 const idAncla = location.hash && CSS.escape(decodeURIComponent(location.hash.slice(1)));
