@@ -121,8 +121,8 @@ function htmlModo() {
 // Packs de verano: son precios de cada curso, no un curso más (Camila, 1-ene-2027). Mismas reglas que verano.html y el sistema de compra.
 const antesDe = (f) => Date.now() <= Date.parse(f + "T23:59:59-05:00");
 const PACK_PROMO = antesDe("2027-01-03");
-// 0 = clase suelta
-const MESES = [0, 1].concat(antesDe("2027-02-28") ? 2 : [], antesDe("2027-01-31") ? 3 : []);
+// 0 = clase suelta: va al final porque es la que menos queremos incentivar (Camila, 1-ene-2027)
+const MESES = [1].concat(antesDe("2027-02-28") ? 2 : [], antesDe("2027-01-31") ? 3 : [], 0);
 let meses = 1;
 function dctoPack(n) {
   if (!PACK_PROMO) return 0;
@@ -157,7 +157,7 @@ function htmlHorario(curso) {
   return `${AVISO_MESES}<p class="horario-info">${h.info}</p><div class="semana">${dias}</div>`;
 }
 
-// Un solo selector (1 clase · 1 mes · 2 · 3 meses) cambia las mismas tarjetas: así los packs de verano no suman más información.
+// Un solo selector (1 mes · 2 · 3 meses · 1 clase) cambia las mismas tarjetas: así los packs de verano no suman más información.
 function precioPlan(pl) {
   if (meses > 1) {
     const p = packDe(pl.precio, pl.n);
@@ -354,13 +354,13 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest(".af-meses [data-meses]");
   if (!b) return;
   // los botones se repiten en cada curso: lo tocado no se mueve de su sitio aunque cambie lo de arriba
-  const y = b.getBoundingClientRect().top;
+  const y = b.getBoundingClientRect().top, conTeclado = b.matches(":focus-visible");
   meses = Number(b.dataset.meses);
   const bloque = b.closest('[data-bloque="precio"]');
   document.querySelectorAll('[data-bloque="precio"]').forEach((el) => el.repintar());
   pintarTienda();
   const nuevo = bloque ? bloque.querySelector(`[data-meses="${meses}"]`) : b; // en la página del curso el bloque se vuelve a dibujar
-  if (bloque) nuevo.focus({ preventScroll: true });
+  if (bloque) nuevo.focus({ preventScroll: true, focusVisible: conTeclado });
   scrollBy({ top: nuevo.getBoundingClientRect().top - y, behavior: "instant" });
 });
 
