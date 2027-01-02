@@ -353,24 +353,67 @@ document.addEventListener("click", (e) => {
   if (b) abrirHorario(b);
 });
 
-// tienda: mostrar solo los cursos para la edad elegida
+// precios: al elegir la edad sale la lista de TODOS los cursos para esa edad; al tocar uno, se ve solo ese.
+// Acrodance y Base Atleta tienen sus precios en verano.html, ya filtrados por curso.
 const filtroEdad = document.querySelector("[data-edad]");
 if (filtroEdad) {
-  const grupos = { teens: ["teens", "suelta", "1a1", "matricula"], adultos: ["adultos", "flexipower", "suelta", "1a1", "matricula"] };
+  const ACRO = ["verano.html#acro", "Acrodance", "Nuevo · acrobacia y baile"];
+  const BASE = ["verano.html#base", "Base Atleta", "Nuevo · fuerza y movilidad"];
+  const COMUNES = [["verano.html#v-precios", "☀️ Packs de verano", "2 o 3 meses, pago adelantado"], ["#1a1", "Clases 1:1", "Solo tú con tu entrenadora"], ["#suelta", "Clase suelta", "Una clase, cuando puedas"]];
+  const cursos = {
+    teens: [["#teens", "Acroflex Teens", "Acrobacias desde cero"], ACRO, BASE, ...COMUNES],
+    adultos: [["#adultos", "Acroflex Jóvenes y Adultos", "Acrobacias desde cero"], ["#flexipower", "FlexiPower", "Flexibilidad y fuerza · desde 15 años"], ACRO, BASE, ...COMUNES],
+  };
   const nota = filtroEdad.querySelector(".edad-nota");
-  const ver = (edad) => {
-    document.querySelectorAll(".af-grupo").forEach((g) => { g.hidden = edad !== "todo" && !grupos[edad].includes(g.id); });
+  const lista = document.createElement("div");
+  lista.className = "edad-cursos";
+  lista.hidden = true;
+  nota.before(lista);
+  const volver = document.createElement("button");
+  volver.type = "button";
+  volver.className = "edad-volver";
+  volver.textContent = "← Ver todos los cursos";
+  let edad = "todo";
+  const irA = (el) => el.scrollIntoView({ behavior: "smooth", block: "start" });
+  const pintar = (curso) => {
+    const ids = edad === "todo" ? null : cursos[edad].map((c) => c[0].slice(1)).concat("matricula");
+    document.querySelectorAll(".af-grupo").forEach((g) => {
+      g.hidden = curso ? g.id !== curso && g.id !== "matricula" : !!ids && !ids.includes(g.id);
+    });
     document.querySelectorAll("[data-solo]").forEach((c) => { c.hidden = edad !== "todo" && c.dataset.solo !== edad; });
-    filtroEdad.querySelectorAll("button[data-ver]").forEach((b) => b.classList.toggle("activo", b.dataset.ver === edad));
-    nota.hidden = edad === "todo";
-    if (edad !== "todo") document.getElementById(grupos[edad][0]).scrollIntoView({ behavior: "smooth", block: "start" });
+    if (curso) document.getElementById(curso).prepend(volver);
+    else volver.remove();
+  };
+  const ver = (e) => {
+    edad = e;
+    filtroEdad.querySelectorAll("button[data-ver]").forEach((b) => {
+      b.classList.toggle("activo", b.dataset.ver === edad);
+      b.setAttribute("aria-pressed", b.dataset.ver === edad);
+    });
+    lista.hidden = nota.hidden = edad === "todo";
+    if (edad !== "todo") {
+      lista.innerHTML = `<p>${edad === "teens" ? "Cursos de 7 a 13 años" : "Cursos desde 14 años"}</p>` +
+        cursos[edad].map(([h, n, t]) => `<a href="${h}"><b>${n}</b><span>${t}</span></a>`).join("");
+    }
+    pintar();
   };
   filtroEdad.addEventListener("click", (e) => {
+    const c = e.target.closest(".edad-cursos a");
+    if (c) {
+      const id = c.getAttribute("href");
+      if (id[0] !== "#") return;
+      e.preventDefault();
+      pintar(id.slice(1));
+      irA(document.getElementById(id.slice(1)));
+      return;
+    }
     const b = e.target.closest("[data-ver]");
     if (!b) return;
     e.preventDefault();
     ver(b.dataset.ver);
+    if (edad !== "todo") irA(lista);
   });
+  volver.addEventListener("click", () => { pintar(); irA(edad === "todo" ? filtroEdad : lista); });
 }
 
 // links con ancla a un curso (paquetes.html#teens, #horario-teens): los horarios se arman con JS y mueven la página,
