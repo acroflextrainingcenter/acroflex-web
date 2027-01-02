@@ -68,8 +68,8 @@ def menu(activo, archivo=""):
             cur = ' aria-current="page"' if clave == activo else ""
             items.append(f'<a href="{href}"{cur}>{texto}</a>')
     return (
-        '<!-- MENU -->\n<header class="top">\n  <div class="wrap top-in">\n'
-        '    <a class="top-logo" href="index.html" aria-label="Acroflex, inicio"><img src="logo.png" alt="Acroflex Training Center" width="54" height="54" /></a>\n'
+        '<!-- MENU -->\n<a class="saltar" href="#contenido">Ir al contenido</a>\n<header class="top">\n  <div class="wrap top-in">\n'
+        '    <a class="top-logo" href="index.html" aria-label="Acroflex, inicio"><img src="logo-192.png" alt="Acroflex Training Center" width="54" height="54" /></a>\n'
         f'    <nav class="menu" aria-label="Menú principal">{"".join(items)}<a class="mi-cuenta" href="https://acroflex-reservas.vercel.app/entrar">Mi cuenta</a></nav>\n'
         '    <a class="btn btn-orange top-cta" href="verano.html#v-precios">Inscríbete</a>\n'
         '    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>\n'
@@ -81,7 +81,7 @@ def flotantes():
     wa_blanco = WA_SVG.replace("<svg", '<svg fill="#fff" width="24" height="24"')
     return (
         f'<a class="wa-flota" href="{WA}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">{WA_SVG}</a>\n'
-        '<div class="barra-movil">\n  <a class="btn btn-orange" href="verano.html#v-precios">Ver precios e inscribirme</a>\n'
+        '<div class="barra-movil" role="region" aria-label="Inscripción y WhatsApp">\n  <a class="btn btn-orange" href="verano.html#v-precios">Ver precios e inscribirme</a>\n'
         f'  <a class="btn wa" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{wa_blanco}</a>\n</div>'
     )
 
@@ -110,7 +110,7 @@ def armar_pagina(fuente):
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{titulo}</title>
 <meta name="description" content="{descripcion}" />
-<link rel="icon" href="logo.png" />
+<link rel="icon" href="logo-192.png" />
 {FUENTES}
 <link rel="stylesheet" href="sitio.css" />
 <link rel="stylesheet" href="web.css" />
@@ -119,7 +119,7 @@ def armar_pagina(fuente):
 <body>
 <!-- Generada con _fuente/armar.py desde _fuente/paginas/{fuente.name}: editar allá -->
 {menu(activo, fuente.name)}
-<main>
+<main id="contenido">
 {cuerpo.strip()}
 </main>
 {pie.strip()}

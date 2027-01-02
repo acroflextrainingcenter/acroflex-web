@@ -194,7 +194,7 @@ Verano 2027 · Acroflex Training Center | Horarios y precios de verano 2027 en A
         var intensivo = (c === "jya" && mins(t[2]) - mins(t[1]) >= 120) || (c === "flexi" && mins(t[2]) - mins(t[1]) >= 85);
         return '<span class="v-t c-' + c + '"><b>' + esc(nombre) + (t[4] && t[5] !== "cgc" ? "<i>Nuevo</i>" : "") + "</b>" + hora(t[1]) + " – " + hora(t[2]) + (intensivo ? " · Intensivo" : "") + edadAcro + (t[5] === "cgc" ? " · CGC Method" : "") + "</span>";
       }).join("");
-      return '<div class="v-dia"><h4>' + d + "</h4><div>" + html + "</div></div>";
+      return '<div class="v-dia"><h4 role="heading" aria-level="3">' + d + "</h4><div>" + html + "</div></div>";
     }).join("");
   }
 

@@ -126,7 +126,7 @@ function htmlHorario(curso) {
     const turnos = h.turnos.filter((t) => t[0] === i);
     if (!turnos.length) return ""; // solo los días con clase
     const horas = turnos.map((t) => `<button type="button" class="hora${t[3] ? " int" : ""}" data-curso="${curso}" data-dia="${dia}" data-hora="${t[1]}" data-fin="${t[2]}"${t[3] ? " data-int" : ""}>${t[1]}<small>${t[3] ? "Intensivo · " : ""}hasta ${t[2]}${t[4] ? `<em>${t[4]}</em>` : ""}</small></button>`).join("");
-    return `<div class="dia${i === hoy ? " hoy" : ""}"><h4>${dia}${i === hoy ? "<small>Hoy</small>" : ""}</h4><div class="horas">${horas}</div></div>`;
+    return `<div class="dia${i === hoy ? " hoy" : ""}"><h4 role="heading" aria-level="3">${dia}${i === hoy ? "<small>Hoy</small>" : ""}</h4><div class="horas">${horas}</div></div>`;
   }).join("");
   return `${AVISO_MESES}<p class="horario-info">${h.info}</p><div class="semana">${dias}</div>`;
 }
@@ -426,16 +426,18 @@ if (PRECIOS_PAUSADOS) {
   if (!("IntersectionObserver" in window) || !Element.prototype.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const ENTRADAS = {
     sube: { opacity: 0, translate: "0 56px" },
+    dato: { translate: "0 34px" }, // precios y horarios: se mueven, pero nunca se esconden
     izq: { opacity: 0, translate: "-64px 0" },
     der: { opacity: 0, translate: "64px 0" },
     crece: { opacity: 0, scale: "0.86" },
     foto: { opacity: 0, scale: "1.12", clipPath: "inset(18% 12% 18% 12% round 28px)" },
   };
   const PIEZAS = {
-    sube: ".sec-head,.meses,.curso,.resena,.v-semana,.v-aviso,.v-precios,.v-cursos>*,.v-cgc>*,.af-grupo>h2,.af-card,.af-horario,.af-note,.af-pago,.etapa,.clase-paso,.faq>details,.reglas,.extra,.local-datos,.cierre .wrap>*,[data-horario],[data-precios]",
+    sube: ".sec-head,.curso,.resena,.v-cursos>*,.v-cgc>*,.af-grupo>h2,.af-note,.af-pago,.etapa,.clase-paso,.faq>details,.reglas,.extra,.local-datos,.cierre .wrap>*",
+    dato: ".meses,.v-semana,.v-aviso,.v-precios,.v-chips,.af-card,.af-horario,[data-horario],[data-precios]",
     izq: ".cuidado,.ubica-card,.hero-2da .hero-in>div:first-child>:not(.logros-grid),.check-list>li",
     der: ".mapa,.hero-2da .hero-pics",
-    crece: ".logro,.progreso-flecha,.v-chips",
+    crece: ".logro,.progreso-flecha",
     foto: ".local-galeria>figure,.aprende-fotos>figure,.seguro-pics>*",
   };
   const entra = (el, tipo, espera) => el.animate([ENTRADAS[tipo], {}], { duration: 750, delay: espera, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
@@ -454,7 +456,7 @@ if (PRECIOS_PAUSADOS) {
       const r = el.getBoundingClientRect();
       // lo que ya se ve, o lo que va dentro de otra pieza, no se esconde
       if (pendientes.has(el) || (r.height && r.top < innerHeight) || el.parentElement.closest(".an-espera")) continue;
-      pendientes.set(el, tipo); el.classList.add("an-espera"); mira.observe(el);
+      pendientes.set(el, tipo); if (tipo !== "dato") el.classList.add("an-espera"); mira.observe(el);
     }
   }
   addEventListener("beforeprint", () => { for (const el of pendientes.keys()) el.classList.remove("an-espera"); });

@@ -7,7 +7,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:'Barlow',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:'Barlow','Barlow prov',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
@@ -18,7 +18,7 @@ a{color:inherit}
 .sec-head{max-width:720px;margin:0 0 36px}
 .sec-head h2{font-size:clamp(2.3rem,6vw,3.6rem);margin:10px 0 12px}
 .sec-head p{margin:0;color:var(--muted);font-size:1.08rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Barlow';font-weight:800;font-size:1.02rem;text-decoration:none;border-radius:999px;padding:15px 26px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Barlow','Barlow prov',system-ui,sans-serif;font-weight:800;font-size:1.02rem;text-decoration:none;border-radius:999px;padding:15px 26px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn-orange{background:var(--orange);color:#fff;box-shadow:0 10px 28px rgba(255,122,26,.38)}
 .btn-orange:hover{background:var(--orange2)}
@@ -138,7 +138,7 @@ a{color:inherit}
 .plan h3{margin:0;font-size:1.15rem}
 .plan .freq{color:var(--muted);font-size:.92rem;margin:2px 0 16px}
 .plan .precio{font-family:'Anton';font-size:3rem;line-height:1;color:var(--navy)}
-.plan .precio small{font-family:'Barlow';font-size:1rem;font-weight:700;color:var(--muted);margin-right:4px}
+.plan .precio small{font-family:'Barlow','Barlow prov',system-ui,sans-serif;font-size:1rem;font-weight:700;color:var(--muted);margin-right:4px}
 .plan .xclase{display:inline-block;margin:10px 0 16px;font-weight:800;font-size:.86rem;color:#0f7a5c;background:#e6f8f1;border-radius:999px;padding:4px 11px;align-self:flex-start}
 .plan ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:7px;font-size:.93rem;color:#323858}
 .plan li{display:flex;gap:8px}
@@ -342,7 +342,7 @@ a{color:inherit}
 @media(max-width:520px){.packs{grid-template-columns:1fr}}
 
 /* tienda y páginas legales con el menú nuevo */
-.af-page{font-family:'Barlow',system-ui,sans-serif}
+.af-page{font-family:'Barlow','Barlow prov',system-ui,sans-serif}
 .af-page .af-hero h1,.af-page .af-grupo > h2,.af-page .af-precio{font-family:'Anton',sans-serif}
 .af-page .af-hero{padding:56px 20px 46px}
 
@@ -382,7 +382,7 @@ button.hora.int:hover{background:#ffe6cf;box-shadow:0 0 0 2px var(--orange)}
 .cy-oferta{background:#fff;color:#10142f;border-radius:22px;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .cy-oferta span{display:block;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#e0620a}
 .cy-oferta b{display:block;font-family:'Anton';font-weight:400;font-size:2.4rem;line-height:1.05;color:#0a0f3d;margin-top:6px}
-.cy-oferta b small{font-family:'Barlow';font-size:1rem;font-weight:700;color:#4a5170}
+.cy-oferta b small{font-family:'Barlow','Barlow prov',system-ui,sans-serif;font-size:1rem;font-weight:700;color:#4a5170}
 .cy-oferta s{color:#9aa1c4;font-size:.6em}
 .cy-oferta p{margin:6px 0 0;color:#4a5170;font-size:.95rem}
 .cy-azul{background:#fff6ee}
@@ -428,7 +428,7 @@ button.hora.int:hover{background:#ffe6cf;box-shadow:0 0 0 2px var(--orange)}
 .af-page .btn-dark{color:#fff}
 
 /* Cyber: precio con descuento en grande */
-.cy-tach{font-family:'Barlow';font-size:.42em;font-weight:700;color:#8a90b0;margin-left:10px;vertical-align:middle;text-decoration:line-through}
+.cy-tach{font-family:'Barlow','Barlow prov',system-ui,sans-serif;font-size:.42em;font-weight:700;color:#8a90b0;margin-left:10px;vertical-align:middle;text-decoration:line-through}
 .plan.suelta .cy-tach{color:#9aa1cc}
 .cy-eti{align-self:flex-start;margin:8px 0 4px;background:linear-gradient(90deg,#ff7a1a,#ff4fa3);color:#fff;font-weight:800;font-size:.82rem;padding:5px 12px;border-radius:999px}
 .cy-nuevo{margin:2px 0 14px;font-size:.86rem;color:var(--muted)}
@@ -648,3 +648,38 @@ main{overflow-x:clip}
 /* celular: "Comprar" siempre en una sola línea */
 @media(max-width:700px){a.v-comprar{white-space:nowrap;padding-left:11px;padding-right:11px}}
 .v-curso[data-ir=base] img{object-position:64% 50%}
+
+/* ===== Auditoría UX 1-ene-2027: lectura, toque y teclado ===== */
+:root{--orange-txt:#b04400}
+/* texto azul marino sobre naranja (blanco daba 2.6 a 1; el mínimo es 4.5 a 1) */
+.btn-orange,.af-page .btn-orange,.v-sello.o,.v-nuevo,.v-curso .v-nuevo,.v-t i,a.v-comprar,.dia h4 small,.tienda-pasos b,.nota b[style*="--orange"]{color:var(--navy)!important}
+.af-comprar{color:#070b33!important;background:#ff7a1a}
+.v-nuevo[style*="3b5bdb"]{color:#fff!important}
+.cierre .btn-orange{color:var(--navy)!important}
+/* naranja más oscuro cuando es letra sobre fondo claro */
+.kicker,.etapa small,.clase-paso small{color:var(--orange-txt)}
+.hero .kicker,.ver .kicker,.v-hero .kicker,.seguro .kicker,.cierre .kicker{color:var(--orange2)}
+.v-tabla s,.antes,.plan s{color:#666c92}
+.migas a{text-decoration:underline;text-underline-offset:3px}
+/* zonas de toque de 44 px o más */
+a.v-comprar{min-height:44px;display:inline-flex;align-items:center;font-size:.9rem;padding-top:0;padding-bottom:0}
+.modo button,.top .top-cta,.v-chip,.af-ver-horario,.curso-links a,.af-comprar{min-height:44px}
+.top .top-cta,.af-ver-horario,.curso-links a{display:inline-flex;align-items:center}
+.g-link,.noche-link{min-height:44px;display:inline-flex;align-items:center}
+.af-redes a{width:44px;height:44px}
+/* letra mínima */
+.dia h4 small,.v-t i,.v-nuevo{font-size:.75rem}
+/* teclado */
+.saltar{position:absolute;left:12px;top:-80px;z-index:200;background:#fff;color:var(--navy);font-weight:800;padding:12px 18px;border-radius:12px}
+.saltar:focus{top:12px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #2a33ff;outline-offset:3px}
+.top a:focus-visible,.top button:focus-visible,.hero a:focus-visible,.ver a:focus-visible,.af-pie a:focus-visible{outline-color:#fff}
+/* letra provisional con el mismo ancho: el texto no salta mientras carga la fuente */
+@font-face{font-family:'Barlow prov';src:local('Arial'),local('Roboto');size-adjust:94%;ascent-override:106%;descent-override:21%;line-gap-override:0%}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.top-pick>.btn-orange.btn{color:#fff!important}
+.suelta .precio small{color:#c9cef5}
+table.v-tabla td small s{color:#666c92}
+.camino a,.v-aviso a,.reglas a{display:inline-flex;align-items:center;min-height:24px}
+.extra a{display:inline-flex;align-items:center;min-height:44px}
+.v-otros{min-height:46px}

@@ -15,7 +15,7 @@
   --af-wash: #f5f6fc;
 }
 
-.af-page { margin: 0; font-family: 'Montserrat', sans-serif; color: var(--af-ink); background: var(--af-white); line-height: 1.6; }
+.af-page { margin: 0; font-family: 'Montserrat', 'Montserrat prov', sans-serif; color: var(--af-ink); background: var(--af-white); line-height: 1.6; }
 .af-page *, .af-page *::before, .af-page *::after { box-sizing: border-box; }
 .af-page img { max-width: 100%; height: auto; display: block; }
 .af-page a { color: var(--af-blue); }
@@ -75,7 +75,7 @@
 .af-card .af-desc { margin: 0; font-size: .85rem; color: var(--af-muted); }
 .af-card .af-meta { margin: 0; font-size: .78rem; color: var(--af-muted); }
 .af-precio { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--af-navy); line-height: 1; margin-top: auto; padding-top: 6px; }
-.af-precio small { font-family: 'Montserrat', sans-serif; font-size: .72rem; color: var(--af-muted); font-weight: 600; margin-left: 4px; }
+.af-precio small { font-family: 'Montserrat', 'Montserrat prov', sans-serif; font-size: .72rem; color: var(--af-muted); font-weight: 600; margin-left: 4px; }
 .af-comprar { display: block; text-align: center; background: var(--af-orange); color: #fff !important; text-decoration: none; font-weight: 800; padding: 11px 12px; border-radius: 12px; margin-top: 8px; }
 .af-comprar:hover { background: var(--af-orange2); }
 .af-tag { align-self: flex-start; background: #fff1e6; color: #b24c0b; font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
@@ -100,7 +100,7 @@
 @media print { .af-top, .af-pie, .af-no-print { display: none !important; } .af-hero { background: none; color: #000; padding: 0; } .af-hero p { color: #000; } }
 
 /* pie legal (va en todas las páginas) */
-.af-pie { background: var(--af-navy); color: #c8cdf0; font-family: 'Montserrat', sans-serif; font-size: .85rem; line-height: 1.6; }
+.af-pie { background: var(--af-navy); color: #c8cdf0; font-family: 'Montserrat', 'Montserrat prov', sans-serif; font-size: .85rem; line-height: 1.6; }
 .af-pie-in { max-width: 1120px; margin: 0 auto; padding: 36px 16px 26px; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px; }
 .af-pie h4 { color: #fff; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 10px; }
 .af-pie p { margin: 0 0 6px; }
@@ -118,3 +118,5 @@
 .af-pie-base { border-top: 1px solid rgba(255,255,255,.12); max-width: 1120px; margin: 0 auto; padding: 14px 16px 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: .78rem; color: #9aa1cc; }
 .af-pie .af-pago span { border-color: transparent; }
 @media (max-width: 820px) { .af-pie-in { grid-template-columns: 1fr; gap: 22px; } }
+
+@font-face { font-family: 'Montserrat prov'; src: local('Arial'), local('Roboto'); size-adjust: 113%; ascent-override: 86%; descent-override: 22%; line-gap-override: 0%; }
