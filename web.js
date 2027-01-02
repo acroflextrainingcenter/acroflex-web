@@ -426,12 +426,12 @@ document.addEventListener("click", (e) => {
 // Acrodance y Base Atleta tienen sus precios en verano.html, ya filtrados por curso.
 const filtroEdad = document.querySelector("[data-edad]");
 if (filtroEdad) {
-  const ACRO = ["verano.html#acro", "Acrodance", "Nuevo · acrobacia y baile"];
-  const BASE = ["verano.html#base", "Base Atleta", "Nuevo · fuerza y movilidad"];
-  const COMUNES = [["#1a1", "Clases 1:1", "Solo tú con tu entrenadora"]];
+  const ACRO = ["verano.html#acro", "Acrodance", "Nuevo · acrobacia y baile", "img/curso-acrodance.jpg"];
+  const BASE = ["verano.html#base", "Base Atleta", "Nuevo · fuerza y movilidad", "img/curso-base-atleta-balon.jpg"];
+  const COMUNES = [["#1a1", "Clases 1:1", "Solo tú con tu entrenadora", "img/g-asiste.jpg"]];
   const cursos = {
-    teens: [["#teens", "Acroflex Teens", "Acrobacias desde cero"], ACRO, BASE, ...COMUNES],
-    adultos: [["#adultos", "Acroflex Jóvenes y Adultos", "Acrobacias desde cero"], ["#flexipower", "FlexiPower", "Flexibilidad y fuerza · desde 15 años"], ACRO, BASE, ...COMUNES],
+    teens: [["#teens", "Acroflex Teens", "Acrobacias desde cero", "img/tn-4.jpg"], ACRO, BASE, ...COMUNES],
+    adultos: [["#adultos", "Acroflex Jóvenes y Adultos", "Acrobacias desde cero", "img/curso-adultos.jpg"], ["#flexipower", "FlexiPower", "Flexibilidad y fuerza · desde 15 años", "img/curso-flexipower.jpg"], ACRO, BASE, ...COMUNES],
   };
   const nota = filtroEdad.querySelector(".edad-nota");
   const lista = document.createElement("div");
@@ -462,7 +462,7 @@ if (filtroEdad) {
     lista.hidden = nota.hidden = edad === "todo";
     if (edad !== "todo") {
       lista.innerHTML = `<p>${edad === "teens" ? "Cursos de 7 a 13 años" : "Cursos desde 14 años"}</p>` +
-        cursos[edad].map(([h, n, t]) => `<a href="${h}"><b>${n}</b><span>${t}</span></a>`).join("");
+        cursos[edad].map(([h, n, t, f]) => `<a href="${h}"><img src="${f}" alt="" /><b>${n}</b><span>${t}</span></a>`).join("");
     }
     pintar();
   };
