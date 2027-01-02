@@ -202,7 +202,7 @@ function htmlPrecios(curso) {
       <h3>${pl.titulo || `${pl.n} clases${meses > 1 ? " al mes" : ""}`}</h3>
       <div class="freq">${pl.freq}</div>
       ${precioPlan(pl)}
-      <ul><li>${meses > 1 ? `${pl.n * meses} clases en total` : "Eliges tus horarios"}</li><li>${meses > 1 ? `${meses} meses desde tu 1.ª clase (máximo 31 de marzo)` : "1 mes desde tu 1.ª clase"}</li></ul>
+      <ul><li>${meses > 1 ? `${pl.n * meses} clases en total` : "Eliges tus horarios"}</li><li>${meses > 1 ? `${meses} meses desde tu 1.ª clase` : "1 mes desde tu 1.ª clase"}</li></ul>
       <a class="btn btn-orange" href="${meses > 1 ? urlPack(pl.slug) : COMPRAR + pl.slug}">Comprar</a>
     </div>`;
   const planes = x ? p.planes.concat({ titulo: x.titulo, slug: x.slug, n: 4, precio: x.precio, freq: `4 clases al mes de ${x.dura}` }) : p.planes;
@@ -315,7 +315,7 @@ function pintarPack(x) {
   x.precio.innerHTML = `S/ ${p.total}<small>total por ${meses} meses</small>`;
   const partes = [`${x.n * meses} clases en total`].concat(p.mat || []);
   x.precio.insertAdjacentHTML("afterend", `<p class="cy-tienda">${p.ahorro > 0 ? `<b>Ahorras S/ ${p.ahorro}</b> <s>S/ ${p.regular}</s><br>` : ""}${partes.join(" · ")}</p>`);
-  if (x.meta) x.meta.textContent = `Vigencia: ${meses} meses desde tu primera clase (máximo 31 de marzo)`;
+  if (x.meta) x.meta.textContent = `Vigencia: ${meses} meses desde tu primera clase`;
   x.a.href = urlPack(x.slug);
 }
 function pintarTienda() {
